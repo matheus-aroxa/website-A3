@@ -20,35 +20,44 @@ Cada instância nova da função, em cada região, remontava o catálogo: lia a 
 
 ## O que foi mudado
 
+**O banco guarda só a vitrine da home e os usuários do painel** (login e sessões). O catálogo vem inteiro da Viniun.
+
 | Onde | Antes | Agora |
 | --- | --- | --- |
-| Catálogo da Viniun | JSON puro no cache remoto (recusado com 413), 1 h | Compactado (gzip) no cache remoto, mais uma cópia na memória de cada instância. Validade de 1 dia |
+| Fichas dos imóveis | Cópia completa no banco (`viniun_fichas`), lida inteira a cada remontagem | Só da Viniun. A tabela não é mais usada |
+| Endereços antigos dos imóveis, cidades e bairros | Lidos do banco a cada remontagem | Arquivo fixo no código (`viniun/referencias.json`), gerado uma vez (`npm run referencias`) |
+| Lista de cidades do proxy | Banco + Viniun a cada 5 min, por instância | Só Viniun, a cada 1 h |
+| Catálogo | JSON puro no cache remoto (recusado com 413), 1 h | Compactado (gzip) no cache remoto, mais uma cópia na memória de cada instância. Validade de 1 dia |
 | Páginas e consultas (`repositorio.ts`, área internacional) | Regeneravam a cada 1 h (busca: minutos) | Regeneram a cada 1 dia |
 | Cotação das moedas | Relida a cada 1 h | Relida uma vez por dia |
-| Medição de visitas (`/api/coleta`) | Ligada: 2 chamadas e várias consultas ao banco por página aberta | Desligada por padrão (`COLETA_ATIVA=1` liga) |
-| Lista de cidades/bairros do proxy | Relida do banco a cada 5 min, por instância | A cada 1 h |
+| Medição de visitas (`/api/coleta`) | Ligada: 2 chamadas e várias gravações no banco por página aberta | Desligada por padrão (`COLETA_ATIVA=1` liga) |
 | "Carregar mais" (`/api/imoveis`) | Sem cache na CDN | CDN guarda por 1 h |
-| Cópia das fichas indisponível (banco bloqueado) | O catálogo quebrava | Baixa tudo da Viniun (mais lento, mas funciona) |
+| Vitrine com o banco fora do ar | O catálogo quebrava | A home usa os destaques marcados na Viniun |
+
+O que ainda lê o banco no site público: a vitrine, uma vez por dia ou quando ela é salva no painel. O resto é o painel
+(login, sessões, administradores, edição da vitrine).
 
 **Atualizações continuam imediatas.** A validade longa só vale quando nada muda. Mudanças na Viniun chegam pelo webhook
-(`/api/viniun`), e as do painel invalidam o cache ao salvar. As duas coisas fazem o site se atualizar na hora. Para
-forçar: `POST /api/revalidar` (ver README).
+(`/api/viniun`), e salvar a vitrine no painel invalida o cache. As duas coisas fazem o site se atualizar na hora.
+Para forçar: `POST /api/revalidar` (ver README).
+
+## Antes de publicar: o arquivo de endereços
+
+`src/lib/imoveis/viniun/referencias.json` precisa ser gerado uma vez a partir do banco antigo (o original ou um
+restaurado do backup):
+
+```bash
+DATABASE_URL="postgresql://…" npm run referencias
+```
+
+No Windows (PowerShell): `$env:DATABASE_URL = "postgresql://…"; npm run referencias`.
+
+Sem ele, o build falha de propósito: publicar sem o arquivo trocaria os endereços dos imóveis antigos (perderiam o Google)
+e a vitrine perderia os imóveis escolhidos.
 
 ## Como conferir
 
 - **Vercel, logs:** a mensagem `Failed to set … in remote cache … 413` deve sumir. Se aparecer
   `[viniun] catálogo compactado com … bytes`, o catálogo cresceu perto do limite do cache remoto.
-- **Supabase, Usage › Egress per day:** depois do deploy, o esperado é poucos MB por dia (uma remontagem do catálogo por
-  dia ou por alteração na Viniun).
+- **Supabase, Usage › Egress per day:** o esperado é quase zero (alguns KB por dia).
 - **Vercel, Usage:** menos "ISR Writes", "Fluid Active CPU" e "Runtime Cache Reads".
-
-## Ainda depende de fora do código
-
-- O webhook da Viniun precisa estar cadastrado (Viniun › Integrações › Webhooks, eventos `imovel.publicado`,
-  `imovel.atualizado` e `imovel.despublicado`) para as mudanças aparecerem na hora. Sem ele, aparecem em até 1 dia.
-- O banco ainda é necessário para **remontar** o catálogo: os endereços (slugs) e ids dos imóveis e os nomes de cidades e
-  bairros vêm dele (`viniun/referencias.ts`). Com o banco bloqueado (cota do Supabase estourada), a remontagem falha e o
-  site continua servindo a última versão guardada no cache. A cópia das fichas e a vitrine da home não derrubam mais
-  o site: sem banco, as fichas vêm todas da Viniun e a home usa os destaques marcados lá.
-- Logo depois deste deploy o cache remoto está vazio (ele nunca conseguiu guardar o catálogo), então a primeira
-  remontagem precisa do banco acessível pelo `DATABASE_URL` de produção.
