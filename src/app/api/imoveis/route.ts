@@ -19,6 +19,8 @@ export async function GET(request: NextRequest) {
 
   return Response.json(
     { itens: resultado.itens, total: resultado.total, proxima },
-    { headers: { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' } }
+    // s-maxage: a CDN da Vercel guarda a resposta por 1 h (e serve a antiga enquanto atualiza), então o mesmo
+    // "Carregar mais" não executa a função de novo a cada visitante.
+    { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' } }
   )
 }

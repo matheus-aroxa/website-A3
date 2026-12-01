@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "backup": "bash scripts/backup-banco.sh"
+    "backup": "bash scripts/backup-banco.sh",
+    "referencias": "node scripts/gerar-referencias.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1156.0",

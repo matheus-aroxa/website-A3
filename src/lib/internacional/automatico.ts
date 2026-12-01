@@ -74,7 +74,7 @@ const naMoeda = (texto: string, moeda: Moeda) => (moeda === 'USD' ? texto : text
 async function traduzirLista(fontes: string[], idioma: IdiomaAutomatico): Promise<(string | null)[]> {
   'use cache'
   const traduzidos = await traduzirDoIngles(fontes, idioma)
-  if (traduzidos.some((t, i) => t === null && fontes[i])) cacheLife('minutes')
+  if (traduzidos.some((t, i) => t === null && fontes[i])) cacheLife('hours')
   else cacheLife('max')
   return traduzidos
 }

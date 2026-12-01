@@ -1,7 +1,7 @@
 // Leitura do catálogo inteiro da Viniun, sem o cache do Next (que fica em viniun/consultas.ts).
 // A busca da Viniun não tem todos os filtros e a ordenação do site, e a listagem não traz a situação da obra: por isso o
-// site usa a ficha completa de cada imóvel e filtra em memória (filtragem.ts). As fichas têm uma cópia no banco
-// (fichas.ts, tabela viniun_fichas): a cada atualização, só as novas ou alteradas são baixadas.
+// site usa a ficha completa de cada imóvel e filtra em memória (filtragem.ts). Tudo vem da Viniun; do nosso lado, só o
+// arquivo de referências (endereços antigos, referencias.json). O banco não entra aqui.
 import 'server-only'
 import { agruparCidades } from '../filtragem'
 import type { Imovel } from '../tipos'

@@ -1,0 +1,2436 @@
+{
+  "geradoEm": "2026-12-01T02:16:40.252Z",
+  "imoveis": [
+    {
+      "id": "i251830",
+      "codigo": "AP0005",
+      "slug": "estrada-dos-marcos-ii-agamenon-magalhaes-igarassu"
+    },
+    {
+      "id": "AP0006",
+      "codigo": "AP0006",
+      "slug": "caxanga-life-club-caxanga-recife"
+    },
+    {
+      "id": "AP0007",
+      "codigo": "AP0007",
+      "slug": "candeias-life-club-45m-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "38613",
+      "codigo": "AP0008",
+      "slug": "bosque-dos-camaras-alberto-maia-camaragibe"
+    },
+    {
+      "id": "AP0009",
+      "codigo": "AP0009",
+      "slug": "bosque-das-acacias-dois-carneiros-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "39852",
+      "codigo": "AP0010",
+      "slug": "citta-estancia-centro-recife"
+    },
+    {
+      "id": "i259556",
+      "codigo": "AP0011",
+      "slug": "villa-alta-vista-janga-paulista"
+    },
+    {
+      "id": "AP0012",
+      "codigo": "AP0012",
+      "slug": "vivar-atlantico-jardim-atlantico-olinda"
+    },
+    {
+      "id": "45578-43",
+      "codigo": "AP0013",
+      "slug": "jaqueira-prime-43m-varzea-recife"
+    },
+    {
+      "id": "AP0014",
+      "codigo": "AP0014",
+      "slug": "engenho-paulista-nossa-senhora-da-conceicao-paulista"
+    },
+    {
+      "id": "19130",
+      "codigo": "AP0015",
+      "slug": "aurora-das-flores-centro-paulista"
+    },
+    {
+      "id": "19131",
+      "codigo": "AP0016",
+      "slug": "paco-deco-torre-recife"
+    },
+    {
+      "id": "19140",
+      "codigo": "AP0017",
+      "slug": "atlantic-life-janga-paulista"
+    },
+    {
+      "id": "19185",
+      "codigo": "AP0018",
+      "slug": "pontal-de-itamaraca-fragoso-olinda"
+    },
+    {
+      "id": "19189",
+      "codigo": "AP0019",
+      "slug": "recanto-da-lagoa-pernambuco-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "19190",
+      "codigo": "AP0020",
+      "slug": "reserva-polidoro-a-confirmar-pernambuco"
+    },
+    {
+      "id": "19191",
+      "codigo": "AP0021",
+      "slug": "villa-das-laranjeiras-pernambuco-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "19192",
+      "codigo": "AP0022",
+      "slug": "real-palace-pernambuco-camaragibe"
+    },
+    {
+      "id": "19201",
+      "codigo": "AP0023",
+      "slug": "porto-antilhas-nossa-senhora-da-conceicao-paulista"
+    },
+    {
+      "id": "19202",
+      "codigo": "AP0024",
+      "slug": "belem-boulevard-campo-grande-recife"
+    },
+    {
+      "id": "19210",
+      "codigo": "AP0025",
+      "slug": "mirante-dos-corais-janga-paulista"
+    },
+    {
+      "id": "21348",
+      "codigo": "AP0026",
+      "slug": "alameda-dos-passaros-passarinho-recife"
+    },
+    {
+      "id": "21351",
+      "codigo": "AP0027",
+      "slug": "morada-capibaribe-dois-unidos-recife"
+    },
+    {
+      "id": "21353",
+      "codigo": "AP0028",
+      "slug": "mada-madalena-recife"
+    },
+    {
+      "id": "21354",
+      "codigo": "AP0029",
+      "slug": "botanik-torre-torre-recife"
+    },
+    {
+      "id": "21356",
+      "codigo": "AP0030",
+      "slug": "edf-forte-do-principe-encruzilhada-recife"
+    },
+    {
+      "id": "21361",
+      "codigo": "AP0031",
+      "slug": "estilo-boa-viagem-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21394",
+      "codigo": "AP0032",
+      "slug": "vila-das-palmeiras-pe-22-paulista"
+    },
+    {
+      "id": "21396",
+      "codigo": "AP0033",
+      "slug": "vila-novo-curado-curado-iii-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21413",
+      "codigo": "AP0034",
+      "slug": "venancio-barbosa-casa-caiada-olinda"
+    },
+    {
+      "id": "21417",
+      "codigo": "AP0035",
+      "slug": "parque-das-palmeiras-caxanga-recife"
+    },
+    {
+      "id": "21458",
+      "codigo": "AP0036",
+      "slug": "mirage-tamarineira-recife"
+    },
+    {
+      "id": "21461",
+      "codigo": "AP0037",
+      "slug": "flow-boa-viagem-boa-viagem-recife"
+    },
+    {
+      "id": "21463",
+      "codigo": "AP0038",
+      "slug": "casa-moser-gracas-recife"
+    },
+    {
+      "id": "21465",
+      "codigo": "AP0039",
+      "slug": "beach-class-wave-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "21466",
+      "codigo": "AP0040",
+      "slug": "beach-class-marine-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "21467",
+      "codigo": "AP0041",
+      "slug": "beach-class-hotels-e-residence-pernambuco-recife"
+    },
+    {
+      "id": "21500",
+      "codigo": "AP0042",
+      "slug": "arthur-bruno-schwambach-casa-forte-recife"
+    },
+    {
+      "id": "21502",
+      "codigo": "AP0043",
+      "slug": "beach-flat-serrambi-pernambuco-ipojuca"
+    },
+    {
+      "id": "21504",
+      "codigo": "AP0044",
+      "slug": "oscar-freire-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21506",
+      "codigo": "AP0045",
+      "slug": "noemia-paraiso-torreao-recife"
+    },
+    {
+      "id": "21509",
+      "codigo": "AP0046",
+      "slug": "max-tulum-maragogi-praia-do-camacho-maragogi"
+    },
+    {
+      "id": "21510",
+      "codigo": "AP0047",
+      "slug": "max-trindade-casa-amarela-recife"
+    },
+    {
+      "id": "21512",
+      "codigo": "AP0048",
+      "slug": "max-derby-boulevard-boa-vista-recife"
+    },
+    {
+      "id": "21514",
+      "codigo": "AP0049",
+      "slug": "max-carneiros-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "21516",
+      "codigo": "AP0050",
+      "slug": "max-boa-viagem-pernambuco-recife"
+    },
+    {
+      "id": "21524",
+      "codigo": "AP0051",
+      "slug": "derby-central-boa-vista-recife"
+    },
+    {
+      "id": "21528",
+      "codigo": "AP0052",
+      "slug": "cupe-suites-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "21529",
+      "codigo": "AP0053",
+      "slug": "carlos-mendonca-imbiribeira-recife"
+    },
+    {
+      "id": "21530",
+      "codigo": "AP0054",
+      "slug": "edificio-dr-jose-alves-campo-grande-recife"
+    },
+    {
+      "id": "21532",
+      "codigo": "AP0055",
+      "slug": "viva-vida-sao-lourenco-centro-sao-lourenco-da-mata"
+    },
+    {
+      "id": "21535",
+      "codigo": "AP0056",
+      "slug": "unique-duo-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21539",
+      "codigo": "AP0057",
+      "slug": "luar-do-parque-boa-viagem-recife"
+    },
+    {
+      "id": "21549",
+      "codigo": "AP0058",
+      "slug": "lanai-beach-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "21550",
+      "codigo": "AP0059",
+      "slug": "kauai-beach-residence-praia-de-tamandare-tamandare"
+    },
+    {
+      "id": "21553",
+      "codigo": "AP0060",
+      "slug": "edf-casttelo-de-ravena-campo-grande-recife"
+    },
+    {
+      "id": "21554",
+      "codigo": "AP0061",
+      "slug": "edf-casttelo-de-ledebour-campo-grande-recife"
+    },
+    {
+      "id": "21555",
+      "codigo": "AP0062",
+      "slug": "edf-casttelo-de-edimburgo-madalena-recife"
+    },
+    {
+      "id": "21568",
+      "codigo": "AP0063",
+      "slug": "edificio-noa-gracas-recife"
+    },
+    {
+      "id": "21580",
+      "codigo": "AP0064",
+      "slug": "sol-de-camaras-celeiro-das-alegrias-futuras-camaragibe"
+    },
+    {
+      "id": "21583",
+      "codigo": "AP0065",
+      "slug": "urban-candeias-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21617",
+      "codigo": "AP0066",
+      "slug": "antunes-beach-resort-antunes-maragogi"
+    },
+    {
+      "id": "21618",
+      "codigo": "AP0067",
+      "slug": "carneiros-beach-resort-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "21619",
+      "codigo": "AP0068",
+      "slug": "carneiros-residence-resort-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "21621",
+      "codigo": "AP0069",
+      "slug": "quinta-da-trindade-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21622",
+      "codigo": "AP0070",
+      "slug": "quinta-maria-diva-galvao-boa-viagem-recife"
+    },
+    {
+      "id": "21677",
+      "codigo": "AP0071",
+      "slug": "shopping-living-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21678",
+      "codigo": "AP0072",
+      "slug": "terrazza-boa-viagem-boa-viagem-recife"
+    },
+    {
+      "id": "21679",
+      "codigo": "AP0073",
+      "slug": "terrazza-apipucos-apipucos-recife"
+    },
+    {
+      "id": "21680",
+      "codigo": "AP0074",
+      "slug": "terrazza-beira-rio-madalena-recife"
+    },
+    {
+      "id": "21681",
+      "codigo": "AP0075",
+      "slug": "edificio-baia-de-helsinki-boa-viagem-recife"
+    },
+    {
+      "id": "21682",
+      "codigo": "AP0076",
+      "slug": "edificio-acalantis-boa-viagem-recife"
+    },
+    {
+      "id": "21684",
+      "codigo": "AP0077",
+      "slug": "edificio-aquiles-encruzilhada-recife"
+    },
+    {
+      "id": "21685",
+      "codigo": "AP0078",
+      "slug": "edificio-athos-encruzilhada-recife"
+    },
+    {
+      "id": "21687",
+      "codigo": "AP0079",
+      "slug": "edificio-maria-laura-pina-recife"
+    },
+    {
+      "id": "21688",
+      "codigo": "AP0080",
+      "slug": "edificio-rio-araguaia-boa-viagem-recife"
+    },
+    {
+      "id": "21689",
+      "codigo": "AP0081",
+      "slug": "studio-thaiza-casa-amarela-recife"
+    },
+    {
+      "id": "21691",
+      "codigo": "AP0082",
+      "slug": "edificio-vitoria-regia-boa-viagem-recife"
+    },
+    {
+      "id": "21692",
+      "codigo": "AP0083",
+      "slug": "edificio-leonardo-da-vinci-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21693",
+      "codigo": "AP0084",
+      "slug": "brisa-dos-nobres-cordeiro-recife"
+    },
+    {
+      "id": "21705",
+      "codigo": "AP0085",
+      "slug": "edificio-parc-jardim-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21707",
+      "codigo": "AP0086",
+      "slug": "edificio-parc-benvinda-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21716",
+      "codigo": "AP0087",
+      "slug": "radisson-boa-viagem-recife"
+    },
+    {
+      "id": "21718",
+      "codigo": "AP0088",
+      "slug": "empresarial-joao-carvalho-pina-recife"
+    },
+    {
+      "id": "21749",
+      "codigo": "AP0089",
+      "slug": "edificio-amazonas-pina-recife"
+    },
+    {
+      "id": "21752",
+      "codigo": "AP0090",
+      "slug": "sunny-beach-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "21753",
+      "codigo": "AP0091",
+      "slug": "parnamirim-designer-parnamirim-recife"
+    },
+    {
+      "id": "21754",
+      "codigo": "AP0092",
+      "slug": "palm-beach-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "21793",
+      "codigo": "AP0093",
+      "slug": "edificio-valencia-boa-viagem-recife"
+    },
+    {
+      "id": "21795",
+      "codigo": "AP0094",
+      "slug": "edificio-toulouse-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21796",
+      "codigo": "AP0095",
+      "slug": "start-costa-dourada-residence-garapu-cabo-de-santo-agostinho"
+    },
+    {
+      "id": "21799",
+      "codigo": "AP0096",
+      "slug": "like-clube-boa-viagem-imbiribeira-recife"
+    },
+    {
+      "id": "21800",
+      "codigo": "AP0097",
+      "slug": "exclusive-jose-rufino-barro-recife"
+    },
+    {
+      "id": "21818",
+      "codigo": "AP0098",
+      "slug": "quinta-dos-camaras-residencial-alberto-maia-camaragibe"
+    },
+    {
+      "id": "21819",
+      "codigo": "AP0099",
+      "slug": "mood-aurora-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21826",
+      "codigo": "AP0100",
+      "slug": "riverside-madalena-recife"
+    },
+    {
+      "id": "21838",
+      "codigo": "AP0101",
+      "slug": "cupe-living-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "21841",
+      "codigo": "AP0102",
+      "slug": "noah-living-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "21844",
+      "codigo": "AP0103",
+      "slug": "residencial-garden-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21867",
+      "codigo": "AP0104",
+      "slug": "bosque-da-tamarineira-a-confirmar-pernambuco"
+    },
+    {
+      "id": "21870",
+      "codigo": "AP0105",
+      "slug": "edificio-domus-augusto-lins-e-silva-boa-viagem-recife"
+    },
+    {
+      "id": "21926",
+      "codigo": "AP0106",
+      "slug": "start-nature-residence-curado-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21927",
+      "codigo": "AP0107",
+      "slug": "aurora-prince-aurora-recife"
+    },
+    {
+      "id": "21928",
+      "codigo": "AP0108",
+      "slug": "beiramar-prince-beach-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21929",
+      "codigo": "AP0109",
+      "slug": "candeias-prince-beach-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "21931",
+      "codigo": "AP0110",
+      "slug": "casa-forte-prince-casa-forte-recife"
+    },
+    {
+      "id": "21932",
+      "codigo": "AP0111",
+      "slug": "makai-acqua-resort-muro-alto-ipojuca"
+    },
+    {
+      "id": "21964",
+      "codigo": "AP0112",
+      "slug": "malia-beach-muro-alto-ipojuca"
+    },
+    {
+      "id": "21965",
+      "codigo": "AP0113",
+      "slug": "mana-beach-muro-alto-ipojuca"
+    },
+    {
+      "id": "22394",
+      "codigo": "AP0114",
+      "slug": "rooftop-agamenon-boa-vista-recife"
+    },
+    {
+      "id": "22395",
+      "codigo": "AP0115",
+      "slug": "serrambi-experience-beach-exclusive-serrambi-ipojuca"
+    },
+    {
+      "id": "22396",
+      "codigo": "AP0116",
+      "slug": "tamarineira-prince-vanguard-tamarineira-recife"
+    },
+    {
+      "id": "22399",
+      "codigo": "AP0117",
+      "slug": "edificio-terraco-beira-rio-madalena-recife"
+    },
+    {
+      "id": "22401",
+      "codigo": "AP0118",
+      "slug": "edificio-terraco-48-espinheiro-recife"
+    },
+    {
+      "id": "22405",
+      "codigo": "AP0119",
+      "slug": "jardins-do-poco-poco-da-panela-recife"
+    },
+    {
+      "id": "22422",
+      "codigo": "AP0120",
+      "slug": "residence-club-jardim-das-oliveiras-a-confirmar-pernambuco"
+    },
+    {
+      "id": "22431",
+      "codigo": "AP0121",
+      "slug": "edificio-andrea-priori-boa-viagem-recife"
+    },
+    {
+      "id": "22442",
+      "codigo": "AP0122",
+      "slug": "residencias-bosque-dois-irmaos-camaragibe-camaragibe"
+    },
+    {
+      "id": "22444",
+      "codigo": "AP0123",
+      "slug": "casa-do-poco-poco-da-panela-recife"
+    },
+    {
+      "id": "22445",
+      "codigo": "AP0124",
+      "slug": "orla-praia-dos-carneiros-a-confirmar-pernambuco"
+    },
+    {
+      "id": "22447",
+      "codigo": "AP0125",
+      "slug": "morada-das-ubaias-casa-forte-recife"
+    },
+    {
+      "id": "22448",
+      "codigo": "AP0126",
+      "slug": "morada-nereu-guerra-casa-amarela-recife"
+    },
+    {
+      "id": "22449",
+      "codigo": "AP0127",
+      "slug": "morada-antonio-de-castro-casa-amarela-recife"
+    },
+    {
+      "id": "22450",
+      "codigo": "AP0128",
+      "slug": "jockey-club-residence-zumbi-recife"
+    },
+    {
+      "id": "22459",
+      "codigo": "AP0129",
+      "slug": "auguri-carneiros-paiva-cabo-de-santo-agostinho"
+    },
+    {
+      "id": "22460",
+      "codigo": "AP0130",
+      "slug": "essenza-paiva-paiva-cabo-de-santo-agostinho"
+    },
+    {
+      "id": "22462",
+      "codigo": "AP0131",
+      "slug": "unique-paiva-paiva-cabo-de-santo-agostinho"
+    },
+    {
+      "id": "22464",
+      "codigo": "AP0132",
+      "slug": "vivant-residence-boa-viagem-recife"
+    },
+    {
+      "id": "22467",
+      "codigo": "AP0133",
+      "slug": "edificio-park-raquel-residence-a-confirmar-pernambuco"
+    },
+    {
+      "id": "22501",
+      "codigo": "AP0134",
+      "slug": "edificio-solar-clarice-lispector-a-confirmar-pernambuco"
+    },
+    {
+      "id": "22515",
+      "codigo": "AP0135",
+      "slug": "casa-parque-rosarinho-recife"
+    },
+    {
+      "id": "22544",
+      "codigo": "AP0136",
+      "slug": "allegro-parnamirim-recife"
+    },
+    {
+      "id": "22545",
+      "codigo": "AP0137",
+      "slug": "casa-boa-viagem-boa-viagem-recife"
+    },
+    {
+      "id": "22546",
+      "codigo": "AP0138",
+      "slug": "piazza-casa-forte-recife"
+    },
+    {
+      "id": "22547",
+      "codigo": "AP0139",
+      "slug": "casa-itamaraca-jaguaribe-ilha-de-itamaraca"
+    },
+    {
+      "id": "22573",
+      "codigo": "AP0140",
+      "slug": "tivo-studios-encruzilhada-recife"
+    },
+    {
+      "id": "22661",
+      "codigo": "AP0141",
+      "slug": "casa-candeias-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "22732",
+      "codigo": "AP0142",
+      "slug": "leopoldo-lins-boa-vista-recife"
+    },
+    {
+      "id": "23475",
+      "codigo": "AP0143",
+      "slug": "zm-451-urban-home-encruzilhada-recife"
+    },
+    {
+      "id": "23493",
+      "codigo": "AP0144",
+      "slug": "apartamento-janga-venda-janga-paulista"
+    },
+    {
+      "id": "23540",
+      "codigo": "AP0145",
+      "slug": "viva-vida-brisas-de-igarassu-santa-luzia-igarassu"
+    },
+    {
+      "id": "23616",
+      "codigo": "AP0146",
+      "slug": "casa-solta-campina-do-barreto-recife"
+    },
+    {
+      "id": "23812",
+      "codigo": "AP0147",
+      "slug": "isla-40-encruzilhada-recife"
+    },
+    {
+      "id": "23984",
+      "codigo": "AP0148",
+      "slug": "condominio-daya-janga-paulista"
+    },
+    {
+      "id": "23985",
+      "codigo": "AP0149",
+      "slug": "residence-park-barra-de-jangada-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "24407",
+      "codigo": "AP0150",
+      "slug": "bossa-segundo-jardim-boa-viagem-recife"
+    },
+    {
+      "id": "24646",
+      "codigo": "AP0151",
+      "slug": "avnue-hall-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "24719",
+      "codigo": "AP0152",
+      "slug": "paulista-prime-residence-nossa-senhora-da-conceicao-paulista"
+    },
+    {
+      "id": "24723",
+      "codigo": "AP0153",
+      "slug": "condominio-alameda-sapucaia-aceita-financiamento-curado-ii-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "24729",
+      "codigo": "AP0154",
+      "slug": "capibaribe-prime-varzea-recife"
+    },
+    {
+      "id": "25125",
+      "codigo": "AP0155",
+      "slug": "residencial-bosque-das-palmeiras-peixinhos-olinda"
+    },
+    {
+      "id": "25207",
+      "codigo": "AP0156",
+      "slug": "apartamento-a-venda-varzea-varzea-recife"
+    },
+    {
+      "id": "26023",
+      "codigo": "AP0157",
+      "slug": "evoke-paiva-cabo-de-santo-agostinho"
+    },
+    {
+      "id": "26113",
+      "codigo": "AP0158",
+      "slug": "alvorada-boa-viagem-imbiribeira-recife"
+    },
+    {
+      "id": "26243",
+      "codigo": "AP0159",
+      "slug": "beach-class-manguinhos-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "26343",
+      "codigo": "AP0160",
+      "slug": "artium-hall-boa-viagem-recife"
+    },
+    {
+      "id": "26846",
+      "codigo": "AP0161",
+      "slug": "apartamento-em-casa-caiada-casa-caiada-olinda"
+    },
+    {
+      "id": "27061",
+      "codigo": "AP0162",
+      "slug": "real-prime-santa-monica-camaragibe"
+    },
+    {
+      "id": "27527",
+      "codigo": "AP0163",
+      "slug": "start-recife-guabiraba-recife"
+    },
+    {
+      "id": "27774",
+      "codigo": "AP0164",
+      "slug": "viva-vida-jardim-botanico-curado-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "27781",
+      "codigo": "AP0165",
+      "slug": "prive-ouro-pau-amarelo-paulista"
+    },
+    {
+      "id": "28226",
+      "codigo": "AP0166",
+      "slug": "vista-do-golf-varzea-recife"
+    },
+    {
+      "id": "28960",
+      "codigo": "AP0167",
+      "slug": "eco-green-residence-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "28983",
+      "codigo": "AP0168",
+      "slug": "carneiros-beach-home-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "29553",
+      "codigo": "AP0169",
+      "slug": "apartamento-a-venda-jardim-atlantico-jardim-atlantico-olinda"
+    },
+    {
+      "id": "29669",
+      "codigo": "AP0170",
+      "slug": "praia-de-gameleira-boa-viagem-recife"
+    },
+    {
+      "id": "29671",
+      "codigo": "AP0171",
+      "slug": "shopping-view-rooftop-boa-viagem-recife"
+    },
+    {
+      "id": "29675",
+      "codigo": "AP0172",
+      "slug": "sangano-beach-prime-merepe-ii-ipojuca"
+    },
+    {
+      "id": "29679",
+      "codigo": "AP0173",
+      "slug": "casa-a-venda-santa-monica-camaragibe"
+    },
+    {
+      "id": "29719",
+      "codigo": "AP0174",
+      "slug": "residencial-maria-sonia-matinha-abreu-e-lima"
+    },
+    {
+      "id": "30685",
+      "codigo": "AP0175",
+      "slug": "mare-alta-residence-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "30718",
+      "codigo": "AP0176",
+      "slug": "patio-nattu-caxanga-recife"
+    },
+    {
+      "id": "30769",
+      "codigo": "AP0177",
+      "slug": "conquista-jaboatao-sucupira-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "30908",
+      "codigo": "AP0178",
+      "slug": "palm-village-acqua-muro-alto-ipojuca"
+    },
+    {
+      "id": "31010",
+      "codigo": "AP0179",
+      "slug": "janga-garden-janga-paulista"
+    },
+    {
+      "id": "31051",
+      "codigo": "AP0180",
+      "slug": "morata-imbiribeira-recife"
+    },
+    {
+      "id": "31468",
+      "codigo": "AP0181",
+      "slug": "patio-solare-viva-boa-viagem-imbiribeira-recife"
+    },
+    {
+      "id": "31555",
+      "codigo": "AP0182",
+      "slug": "residencial-vila-da-barra-barra-de-jangada-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "31571",
+      "codigo": "AP0183",
+      "slug": "edificio-paulo-ferreira-casa-amarela-recife"
+    },
+    {
+      "id": "31572",
+      "codigo": "AP0184",
+      "slug": "residencial-forte-da-tamarineira-tamarineira-recife"
+    },
+    {
+      "id": "31844",
+      "codigo": "AP0185",
+      "slug": "koa-beach-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "31845",
+      "codigo": "AP0186",
+      "slug": "mauna-home-resort-praia-de-tamandare-tamandare"
+    },
+    {
+      "id": "32128",
+      "codigo": "AP0187",
+      "slug": "casa-mayor-boa-viagem-recife"
+    },
+    {
+      "id": "32251",
+      "codigo": "AP0188",
+      "slug": "europa-residence-cruz-de-rebolcas-igarassu"
+    },
+    {
+      "id": "32254",
+      "codigo": "AP0189",
+      "slug": "viva-casa-amarela-casa-amarela-recife"
+    },
+    {
+      "id": "32993",
+      "codigo": "AP0190",
+      "slug": "apartamento-venda-campo-grande-recife"
+    },
+    {
+      "id": "32997",
+      "codigo": "AP0191",
+      "slug": "eco-living-ii-fragoso-olinda"
+    },
+    {
+      "id": "32998",
+      "codigo": "AP0192",
+      "slug": "residencial-cidade-milao-sitio-dos-marcos-igarassu"
+    },
+    {
+      "id": "33000",
+      "codigo": "AP0193",
+      "slug": "littmann-bairro-novo-olinda"
+    },
+    {
+      "id": "33035",
+      "codigo": "AP0194",
+      "slug": "residencial-maree-casa-caiada-olinda"
+    },
+    {
+      "id": "33047",
+      "codigo": "AP0195",
+      "slug": "repasse-max-tulum-praia-de-maragogi-maragogi"
+    },
+    {
+      "id": "33714",
+      "codigo": "AP0196",
+      "slug": "vila-do-paraiso-nossa-senhora-da-conceicao-paulista"
+    },
+    {
+      "id": "33715",
+      "codigo": "AP0197",
+      "slug": "edificio-estacao-atlantico-sul-barra-de-jangada-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "33716",
+      "codigo": "AP0198",
+      "slug": "edificio-estacao-pacifico-norte-casa-caiada-olinda"
+    },
+    {
+      "id": "33720",
+      "codigo": "AP0199",
+      "slug": "edificio-estacao-marcos-freire-casa-caiada-olinda-33720"
+    },
+    {
+      "id": "33722",
+      "codigo": "AP0200",
+      "slug": "empresarial-estacao-jose-augusto-moreira-casa-caiada-olinda"
+    },
+    {
+      "id": "33723",
+      "codigo": "AP0201",
+      "slug": "residence-ville-barra-de-jangada-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "33741",
+      "codigo": "AP0202",
+      "slug": "apartamento-camaragibe-alberto-maia-camaragibe"
+    },
+    {
+      "id": "33754",
+      "codigo": "AP0203",
+      "slug": "luar-do-norte-encruzilhada-recife"
+    },
+    {
+      "id": "33755",
+      "codigo": "AP0204",
+      "slug": "luar-da-praca-casa-caiada-olinda"
+    },
+    {
+      "id": "33758",
+      "codigo": "AP0205",
+      "slug": "luar-das-oliveiras-casa-amarela-recife"
+    },
+    {
+      "id": "33796",
+      "codigo": "AP0206",
+      "slug": "residencial-jardins-do-bosque-santa-monica-camaragibe"
+    },
+    {
+      "id": "33798",
+      "codigo": "AP0207",
+      "slug": "conjunto-residencial-regiao-metropolitana-rua-rezende-camaragibe"
+    },
+    {
+      "id": "33805",
+      "codigo": "AP0208",
+      "slug": "casa-orizon-boa-viagem-recife"
+    },
+    {
+      "id": "33827",
+      "codigo": "AP0209",
+      "slug": "edificio-duetto-torreao-recife"
+    },
+    {
+      "id": "33830",
+      "codigo": "AP0210",
+      "slug": "icon-design-living-boa-viagem-recife"
+    },
+    {
+      "id": "33831",
+      "codigo": "AP0211",
+      "slug": "infinity-celia-neves-rosarinho-rosarinho-recife"
+    },
+    {
+      "id": "33833",
+      "codigo": "AP0212",
+      "slug": "edificio-jardins-julia-cavalcanti-rosarinho-rosarinho-recife"
+    },
+    {
+      "id": "33937",
+      "codigo": "AP0213",
+      "slug": "residencial-like-boa-vista-centro-boa-vista-recife"
+    },
+    {
+      "id": "33985",
+      "codigo": "AP0214",
+      "slug": "edificio-jardins-ozina-barros-parnamirim-parnamirim-recife"
+    },
+    {
+      "id": "34010",
+      "codigo": "AP0215",
+      "slug": "edificio-maria-satye-boa-viagem-recife"
+    },
+    {
+      "id": "34011",
+      "codigo": "AP0216",
+      "slug": "recife-medcenter-boa-viagem-recife"
+    },
+    {
+      "id": "34028",
+      "codigo": "AP0217",
+      "slug": "sainte-bruna-rosarinho-recife"
+    },
+    {
+      "id": "34029",
+      "codigo": "AP0218",
+      "slug": "sainte-marie-encruzilhada-recife"
+    },
+    {
+      "id": "34077",
+      "codigo": "AP0219",
+      "slug": "edificio-porto-setubal-boa-viagem-recife"
+    },
+    {
+      "id": "34080",
+      "codigo": "AP0220",
+      "slug": "edificio-porto-horizonte-boa-viagem-recife"
+    },
+    {
+      "id": "34180",
+      "codigo": "AP0221",
+      "slug": "triplex-janga-janga-paulista-34180"
+    },
+    {
+      "id": "34182",
+      "codigo": "AP0222",
+      "slug": "edificio-sevilha-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34183",
+      "codigo": "AP0223",
+      "slug": "smart-candeias-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34190",
+      "codigo": "AP0224",
+      "slug": "lady-flory-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34191",
+      "codigo": "AP0225",
+      "slug": "edificio-lady-laura-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34192",
+      "codigo": "AP0226",
+      "slug": "edificio-lady-roberta-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34193",
+      "codigo": "AP0227",
+      "slug": "edificio-lord-jacinto-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34194",
+      "codigo": "AP0228",
+      "slug": "edificio-lord-domingos-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34195",
+      "codigo": "AP0229",
+      "slug": "edificio-quebec-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34210",
+      "codigo": "AP0230",
+      "slug": "times-square-residence-boa-viagem-recife"
+    },
+    {
+      "id": "34211",
+      "codigo": "AP0231",
+      "slug": "edificio-vancouver-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34212",
+      "codigo": "AP0232",
+      "slug": "edificio-tania-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "34345",
+      "codigo": "AP0233",
+      "slug": "mirante-belvedere-imbiribeira-recife"
+    },
+    {
+      "id": "34501",
+      "codigo": "AP0234",
+      "slug": "edificio-parc-college-boa-viagem-recife"
+    },
+    {
+      "id": "34502",
+      "codigo": "AP0235",
+      "slug": "edificio-parc-benvinda-de-farias-boa-viagem-recife"
+    },
+    {
+      "id": "34503",
+      "codigo": "AP0236",
+      "slug": "edificio-parc-jardin-boa-viagem-recife"
+    },
+    {
+      "id": "34509",
+      "codigo": "AP0237",
+      "slug": "rooftop-olinda-prime-jardim-atlantico-olinda"
+    },
+    {
+      "id": "34570",
+      "codigo": "AP0238",
+      "slug": "casa-para-venda-recife-campo-grande-recife"
+    },
+    {
+      "id": "34607",
+      "codigo": "AP0239",
+      "slug": "residencial-maria-cristina-sitio-dos-marcos-igarassu"
+    },
+    {
+      "id": "34632",
+      "codigo": "AP0240",
+      "slug": "edificio-praca-dos-pinheiros-rosarinho-recife"
+    },
+    {
+      "id": "34635",
+      "codigo": "AP0241",
+      "slug": "edificio-praca-dos-ipes-encruzilhada-recife"
+    },
+    {
+      "id": "34636",
+      "codigo": "AP0242",
+      "slug": "edifico-praca-das-macieiras-iputinga-recife"
+    },
+    {
+      "id": "34641",
+      "codigo": "AP0243",
+      "slug": "edificio-praca-das-laranjeiras-espinheiro-recife"
+    },
+    {
+      "id": "34644",
+      "codigo": "AP0244",
+      "slug": "edificio-praca-das-amoras-jardim-sao-paulo-recife"
+    },
+    {
+      "id": "34679",
+      "codigo": "AP0245",
+      "slug": "palacio-rosarinho-encruzilhada-recife"
+    },
+    {
+      "id": "34680",
+      "codigo": "AP0246",
+      "slug": "palacio-das-laranjeiras-espinheiro-recife"
+    },
+    {
+      "id": "34688",
+      "codigo": "AP0247",
+      "slug": "edificio-palacio-boa-vista-boa-vista-recife"
+    },
+    {
+      "id": "34691",
+      "codigo": "AP0248",
+      "slug": "acores-tamandare-flats-av-beira-mar-tamandare"
+    },
+    {
+      "id": "34816",
+      "codigo": "AP0249",
+      "slug": "residencial-gomes-iv-pau-amarelo-paulista"
+    },
+    {
+      "id": "34863",
+      "codigo": "AP0250",
+      "slug": "residencial-mateus-targino-maranguape-ii-paulista"
+    },
+    {
+      "id": "35007",
+      "codigo": "AP0251",
+      "slug": "prive-toledo-pau-amarelo-paulista"
+    },
+    {
+      "id": "35037",
+      "codigo": "AP0252",
+      "slug": "residencial-maria-farinha-meu-amor-maria-farinha-paulista"
+    },
+    {
+      "id": "35038",
+      "codigo": "AP0253",
+      "slug": "residencial-karol-andrade-janga-paulista"
+    },
+    {
+      "id": "35039",
+      "codigo": "AP0254",
+      "slug": "residencial-eloa-andrade-janga-paulista"
+    },
+    {
+      "id": "35040",
+      "codigo": "AP0255",
+      "slug": "residencial-sandra-maria-nossa-senhora-da-conceicao-paulista"
+    },
+    {
+      "id": "35044",
+      "codigo": "AP0256",
+      "slug": "residencial-joao-campos-nossa-senhora-da-conceicao-paulista"
+    },
+    {
+      "id": "35130",
+      "codigo": "AP0257",
+      "slug": "triplex-janga-janga-paulista-35130"
+    },
+    {
+      "id": "35248",
+      "codigo": "AP0258",
+      "slug": "varzea-prime-varzea-recife"
+    },
+    {
+      "id": "35295",
+      "codigo": "AP0259",
+      "slug": "residencial-haroldo-janga-paulista"
+    },
+    {
+      "id": "35296",
+      "codigo": "AP0260",
+      "slug": "residencial-look-janga-paulista"
+    },
+    {
+      "id": "35382",
+      "codigo": "AP0262",
+      "slug": "apartamento-jaboatao-dos-guararapes-curado-iv-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "35383",
+      "codigo": "AP0263",
+      "slug": "viva-paineiras-eco-parque-paineiras-paulista"
+    },
+    {
+      "id": "35386",
+      "codigo": "AP0264",
+      "slug": "residencial-village-nossa-senhora-do-o-paulista"
+    },
+    {
+      "id": "35392",
+      "codigo": "AP0265",
+      "slug": "aflitos-smart-home-aflitos-recife"
+    },
+    {
+      "id": "35393",
+      "codigo": "AP0266",
+      "slug": "allurre-antunes-antunes-maragogi"
+    },
+    {
+      "id": "35394",
+      "codigo": "AP0267",
+      "slug": "carneiros-park-flats-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "35395",
+      "codigo": "AP0268",
+      "slug": "peroba-azzurre-studio-praia-de-peroba-maragogi"
+    },
+    {
+      "id": "35396",
+      "codigo": "AP0269",
+      "slug": "porto-carolina-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "35417",
+      "codigo": "AP0270",
+      "slug": "green-sea-campas-residence-praia-das-campas-tamandare"
+    },
+    {
+      "id": "35418",
+      "codigo": "AP0271",
+      "slug": "green-sea-deluxe-praia-das-campas-tamandare"
+    },
+    {
+      "id": "35419",
+      "codigo": "AP0272",
+      "slug": "casa-janga-janga-paulista"
+    },
+    {
+      "id": "35703",
+      "codigo": "AP0273",
+      "slug": "boa-vista-boulevard-boa-vista-recife"
+    },
+    {
+      "id": "35704",
+      "codigo": "AP0274",
+      "slug": "start-concept-living-centro-de-convencoes-caruaru"
+    },
+    {
+      "id": "35706",
+      "codigo": "AP0275",
+      "slug": "alameda-dos-corais-praia-da-conceicao-paulista"
+    },
+    {
+      "id": "35709",
+      "codigo": "AP0276",
+      "slug": "condominio-garden-club-caxanga-recife"
+    },
+    {
+      "id": "35711",
+      "codigo": "AP0277",
+      "slug": "di-cavalcanti-residence-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "35713",
+      "codigo": "AP0278",
+      "slug": "edificio-estacao-marcos-freire-casa-caiada-olinda-35713"
+    },
+    {
+      "id": "35744",
+      "codigo": "AP0279",
+      "slug": "aurora-dos-passaros-centro-paulista"
+    },
+    {
+      "id": "35761",
+      "codigo": "AP0280",
+      "slug": "costa-dos-coqueiros-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "35763",
+      "codigo": "AP0281",
+      "slug": "habita-home-resort-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "35765",
+      "codigo": "AP0282",
+      "slug": "costa-do-mar-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "35766",
+      "codigo": "AP0283",
+      "slug": "costa-azul-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "35797",
+      "codigo": "AP0284",
+      "slug": "vale-do-bougainville-guabiraba-recife"
+    },
+    {
+      "id": "35799",
+      "codigo": "AP0285",
+      "slug": "boulevard-praia-dos-carneiros-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "35800",
+      "codigo": "AP0286",
+      "slug": "nomar-carneiros-ecoliving-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "35805",
+      "codigo": "AP0287",
+      "slug": "cais-eco-residencia-muro-alto-ipojuca"
+    },
+    {
+      "id": "35806",
+      "codigo": "AP0288",
+      "slug": "nature-eco-residencia-muro-alto-ipojuca"
+    },
+    {
+      "id": "35808",
+      "codigo": "AP0289",
+      "slug": "tropi-eco-residencia-muro-alto-ipojuca"
+    },
+    {
+      "id": "35809",
+      "codigo": "AP0290",
+      "slug": "terraza-beira-mar-piedade-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "35813",
+      "codigo": "AP0291",
+      "slug": "candeias-life-club-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "35814",
+      "codigo": "AP0292",
+      "slug": "liberdade-life-club-jardim-sao-paulo-recife"
+    },
+    {
+      "id": "35817",
+      "codigo": "AP0293",
+      "slug": "prive-porto-seguro-janga-paulista"
+    },
+    {
+      "id": "35818",
+      "codigo": "AP0294",
+      "slug": "residencial-pau-amarelo-pau-amarelo-paulista"
+    },
+    {
+      "id": "35823",
+      "codigo": "AP0295",
+      "slug": "edificio-porto-design-espinheiro-recife"
+    },
+    {
+      "id": "35832",
+      "codigo": "AP0296",
+      "slug": "edificio-porto-jardins-rosarinho-rosarinho-recife"
+    },
+    {
+      "id": "35833",
+      "codigo": "AP0297",
+      "slug": "edificio-porto-prime-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "35834",
+      "codigo": "AP0298",
+      "slug": "varadero-beach-prime-merepe-ii-ipojuca"
+    },
+    {
+      "id": "35838",
+      "codigo": "AP0299",
+      "slug": "parador-de-madrid-pina-recife"
+    },
+    {
+      "id": "35839",
+      "codigo": "AP0300",
+      "slug": "parador-de-cervantes-boa-viagem-recife"
+    },
+    {
+      "id": "35958",
+      "codigo": "AP0301",
+      "slug": "cais-avenida-sao-jose-recife"
+    },
+    {
+      "id": "36027",
+      "codigo": "AP0302",
+      "slug": "infinity-recife-boa-viagem-recife"
+    },
+    {
+      "id": "36028",
+      "codigo": "AP0303",
+      "slug": "concept-joao-farinha-boa-viagem-recife"
+    },
+    {
+      "id": "36061",
+      "codigo": "AP0304",
+      "slug": "maria-farinha-flats-residence-maria-farinha-paulista"
+    },
+    {
+      "id": "36062",
+      "codigo": "AP0305",
+      "slug": "vale-das-acacias-country-club-residence-gravata-gravata"
+    },
+    {
+      "id": "36097",
+      "codigo": "AP0306",
+      "slug": "condominio-aurora-do-paulista-centro-paulista"
+    },
+    {
+      "id": "36099",
+      "codigo": "AP0307",
+      "slug": "raizes-do-campus-cidade-universitaria-recife"
+    },
+    {
+      "id": "36153",
+      "codigo": "AP0308",
+      "slug": "nau-home-resort-praia-dos-carneiros-tamandare"
+    },
+    {
+      "id": "36170",
+      "codigo": "AP0309",
+      "slug": "residencial-campo-de-pouso-condominio-zeppelin-maranguape-i-paulista"
+    },
+    {
+      "id": "36172",
+      "codigo": "AP0310",
+      "slug": "residencial-bellatrix-maranguape-i-paulista"
+    },
+    {
+      "id": "36173",
+      "codigo": "AP0311",
+      "slug": "residencial-suely-souza-pau-amarelo-paulista"
+    },
+    {
+      "id": "36275",
+      "codigo": "AP0312",
+      "slug": "edificio-solar-di-cavalcanti-madalena-recife"
+    },
+    {
+      "id": "36369",
+      "codigo": "AP0313",
+      "slug": "prive-olinda-ouro-preto-olinda"
+    },
+    {
+      "id": "36399",
+      "codigo": "AP0314",
+      "slug": "residencial-esmeralda-pau-amarelo-paulista"
+    },
+    {
+      "id": "36743",
+      "codigo": "AP0315",
+      "slug": "wave-boa-viagem-boa-viagem-recife"
+    },
+    {
+      "id": "37320",
+      "codigo": "AP0316",
+      "slug": "apartamento-jardim-atlantico-jardim-atlantico-olinda-37320"
+    },
+    {
+      "id": "37519",
+      "codigo": "AP0317",
+      "slug": "casa-a-venda-olinda-rio-doce-olinda"
+    },
+    {
+      "id": "37577",
+      "codigo": "AP0318",
+      "slug": "morada-beberibe-a-confirmar-pernambuco"
+    },
+    {
+      "id": "37819",
+      "codigo": "AP0319",
+      "slug": "bela-vista-living-jaguaribe-paulista"
+    },
+    {
+      "id": "37822",
+      "codigo": "AP0320",
+      "slug": "direcional-conquista-paulista-pe-22-paulista"
+    },
+    {
+      "id": "37867",
+      "codigo": "AP0321",
+      "slug": "candeias-garden-candeias-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "38610",
+      "codigo": "AP0322",
+      "slug": "cupe-studios-a-confirmar-pernambuco"
+    },
+    {
+      "id": "38939",
+      "codigo": "AP0323",
+      "slug": "porto-de-galinhas-ipojuca-pe-porto-de-galinhas-ipojuca"
+    },
+    {
+      "id": "39184",
+      "codigo": "AP0324",
+      "slug": "residencial-barra-de-jangada-barra-de-jangada-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "39846",
+      "codigo": "AP0325",
+      "slug": "citta-san-martin-centro-recife"
+    },
+    {
+      "id": "40332",
+      "codigo": "AP0326",
+      "slug": "max-tulum-repasse-praia-de-camacho-maragogi-maragogi"
+    },
+    {
+      "id": "42198",
+      "codigo": "AP0327",
+      "slug": "condominio-park-jardim-venda-centro-paulista"
+    },
+    {
+      "id": "43172",
+      "codigo": "AP0328",
+      "slug": "condominio-hangar-repasse-maranguape-i-paulista"
+    },
+    {
+      "id": "43256",
+      "codigo": "AP0329",
+      "slug": "othon-paraiso-residence-torreao-recife"
+    },
+    {
+      "id": "43330",
+      "codigo": "AP0330",
+      "slug": "casa-em-pau-amarelo-pau-amarelo-paulista"
+    },
+    {
+      "id": "43394",
+      "codigo": "AP0331",
+      "slug": "casttelo-de-ledebour-campo-grande-recife-43394"
+    },
+    {
+      "id": "43400",
+      "codigo": "AP0332",
+      "slug": "casttelo-de-ledebour-campo-grande-recife-43400"
+    },
+    {
+      "id": "43990",
+      "codigo": "AP0334",
+      "slug": "alameda-gomes-janga-paulista"
+    },
+    {
+      "id": "44390",
+      "codigo": "AP0336",
+      "slug": "repasse-residence-park-barra-de-jangada-jaboatao-dos-guararapes"
+    },
+    {
+      "id": "44516",
+      "codigo": "AP0337",
+      "slug": "solar-das-paineiras-eco-parque-paineiras-paulista"
+    },
+    {
+      "id": "44616",
+      "codigo": "AP0338",
+      "slug": "residencial-villa-julia-aluguel-piedade-recife"
+    },
+    {
+      "id": "44618",
+      "codigo": "AP0339",
+      "slug": "noemia-paraiso-repasse-torreao-recife"
+    },
+    {
+      "id": "45446",
+      "codigo": "AP0340",
+      "slug": "apartamento-jardim-atlantico-jardim-atlantico-olinda-45446"
+    },
+    {
+      "id": "i259322",
+      "codigo": "AP0341",
+      "slug": "aurora-de-roma-centro-recife"
+    },
+    {
+      "id": "45578",
+      "codigo": "AP0342",
+      "slug": "jaqueira-prime-varzea-recife"
+    },
+    {
+      "id": "i103790",
+      "codigo": "CA0001",
+      "slug": "prive-san-sebastian-pau-amarelo-paulista"
+    },
+    {
+      "id": "21582",
+      "codigo": "CA0002",
+      "slug": "casa-venda-cohab-abreu-e-lima"
+    },
+    {
+      "id": "34860",
+      "codigo": "TE0001",
+      "slug": "vila-aurora-patio-aurora-open-mall-centro-paulista"
+    },
+    {
+      "id": "39183",
+      "codigo": "TE0002",
+      "slug": "residencial-bosque-ouro-preto-ouro-preto-olinda"
+    },
+    {
+      "id": "40316",
+      "codigo": "TE0003",
+      "slug": "prive-marbella-a-confirmar-pernambuco"
+    },
+    {
+      "id": "35335",
+      "codigo": "TE0004",
+      "slug": "venda-terreno-pe-22-paulista"
+    },
+    {
+      "id": "43840",
+      "codigo": "TE0005",
+      "slug": "terreno-a-venda-loteamento-sol-nascente-praia-dos-carneiros-praia-de-tamandare-tamandare"
+    },
+    {
+      "id": "44386",
+      "codigo": "TE0006",
+      "slug": "lote-a-venda-condominio-vista-da-serra-gravata-gravata"
+    }
+  ],
+  "locais": [
+    {
+      "cidade": "Abreu e Lima",
+      "uf": "PE",
+      "cidade_slug": "abreu-e-lima",
+      "bairro": "Cohab",
+      "bairro_slug": "cohab"
+    },
+    {
+      "cidade": "Abreu e Lima",
+      "uf": "PE",
+      "cidade_slug": "abreu-e-lima",
+      "bairro": "Matinha",
+      "bairro_slug": "matinha"
+    },
+    {
+      "cidade": "Cabo de Santo Agostinho",
+      "uf": "PE",
+      "cidade_slug": "cabo-de-santo-agostinho",
+      "bairro": "Garapu",
+      "bairro_slug": "garapu"
+    },
+    {
+      "cidade": "Cabo de Santo Agostinho",
+      "uf": "PE",
+      "cidade_slug": "cabo-de-santo-agostinho",
+      "bairro": "Paiva",
+      "bairro_slug": "paiva"
+    },
+    {
+      "cidade": "Camaragibe",
+      "uf": "PE",
+      "cidade_slug": "camaragibe",
+      "bairro": "Alberto Maia",
+      "bairro_slug": "alberto-maia"
+    },
+    {
+      "cidade": "Camaragibe",
+      "uf": "PE",
+      "cidade_slug": "camaragibe",
+      "bairro": "Camaragibe",
+      "bairro_slug": "camaragibe"
+    },
+    {
+      "cidade": "Camaragibe",
+      "uf": "PE",
+      "cidade_slug": "camaragibe",
+      "bairro": "Celeiro das Alegrias Futuras",
+      "bairro_slug": "celeiro-das-alegrias-futuras"
+    },
+    {
+      "cidade": "Camaragibe",
+      "uf": "PE",
+      "cidade_slug": "camaragibe",
+      "bairro": "Pernambuco",
+      "bairro_slug": "pernambuco"
+    },
+    {
+      "cidade": "Camaragibe",
+      "uf": "PE",
+      "cidade_slug": "camaragibe",
+      "bairro": "Rua Rezende",
+      "bairro_slug": "rua-rezende"
+    },
+    {
+      "cidade": "Camaragibe",
+      "uf": "PE",
+      "cidade_slug": "camaragibe",
+      "bairro": "Santa Mônica",
+      "bairro_slug": "santa-monica"
+    },
+    {
+      "cidade": "Caruaru",
+      "uf": "PE",
+      "cidade_slug": "caruaru",
+      "bairro": "Centro de Convenções",
+      "bairro_slug": "centro-de-convencoes"
+    },
+    {
+      "cidade": "Gravatá",
+      "uf": "PE",
+      "cidade_slug": "gravata",
+      "bairro": "Gravatá",
+      "bairro_slug": "gravata"
+    },
+    {
+      "cidade": "Igarassu",
+      "uf": "PE",
+      "cidade_slug": "igarassu",
+      "bairro": "Agamenon Magalhães",
+      "bairro_slug": "agamenon-magalhaes"
+    },
+    {
+      "cidade": "Igarassu",
+      "uf": "PE",
+      "cidade_slug": "igarassu",
+      "bairro": "Cruz de Rebolças",
+      "bairro_slug": "cruz-de-rebolcas"
+    },
+    {
+      "cidade": "Igarassu",
+      "uf": "PE",
+      "cidade_slug": "igarassu",
+      "bairro": "Santa Luzia",
+      "bairro_slug": "santa-luzia"
+    },
+    {
+      "cidade": "Igarassu",
+      "uf": "PE",
+      "cidade_slug": "igarassu",
+      "bairro": "Sitio dos Marcos",
+      "bairro_slug": "sitio-dos-marcos"
+    },
+    {
+      "cidade": "Ilha de Itamaracá",
+      "uf": "PE",
+      "cidade_slug": "ilha-de-itamaraca",
+      "bairro": "Jaguaribe",
+      "bairro_slug": "jaguaribe"
+    },
+    {
+      "cidade": "Ipojuca",
+      "uf": "PE",
+      "cidade_slug": "ipojuca",
+      "bairro": "Cupe",
+      "bairro_slug": "cupe"
+    },
+    {
+      "cidade": "Ipojuca",
+      "uf": "PE",
+      "cidade_slug": "ipojuca",
+      "bairro": "Merepe II",
+      "bairro_slug": "merepe-ii"
+    },
+    {
+      "cidade": "Ipojuca",
+      "uf": "PE",
+      "cidade_slug": "ipojuca",
+      "bairro": "Muro Alto",
+      "bairro_slug": "muro-alto"
+    },
+    {
+      "cidade": "Ipojuca",
+      "uf": "PE",
+      "cidade_slug": "ipojuca",
+      "bairro": "Pernambuco",
+      "bairro_slug": "pernambuco"
+    },
+    {
+      "cidade": "Ipojuca",
+      "uf": "PE",
+      "cidade_slug": "ipojuca",
+      "bairro": "Porto de Galinhas",
+      "bairro_slug": "porto-de-galinhas"
+    },
+    {
+      "cidade": "Ipojuca",
+      "uf": "PE",
+      "cidade_slug": "ipojuca",
+      "bairro": "Serrambi",
+      "bairro_slug": "serrambi"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Barra de Jangada",
+      "bairro_slug": "barra-de-jangada"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Candeias",
+      "bairro_slug": "candeias"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Curado",
+      "bairro_slug": "curado"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Curado II",
+      "bairro_slug": "curado-ii"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Curado Iii",
+      "bairro_slug": "curado-iii"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Curado Iv",
+      "bairro_slug": "curado-iv"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Dois Carneiros",
+      "bairro_slug": "dois-carneiros"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Pernambuco",
+      "bairro_slug": "pernambuco"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Piedade",
+      "bairro_slug": "piedade"
+    },
+    {
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "cidade_slug": "jaboatao-dos-guararapes",
+      "bairro": "Sucupira",
+      "bairro_slug": "sucupira"
+    },
+    {
+      "cidade": "Maragogi",
+      "uf": "AL",
+      "cidade_slug": "maragogi",
+      "bairro": "Antunes",
+      "bairro_slug": "antunes"
+    },
+    {
+      "cidade": "Maragogi",
+      "uf": "AL",
+      "cidade_slug": "maragogi",
+      "bairro": "Praia de Camacho/ Maragogi",
+      "bairro_slug": "praia-de-camacho-maragogi"
+    },
+    {
+      "cidade": "Maragogi",
+      "uf": "AL",
+      "cidade_slug": "maragogi",
+      "bairro": "Praia de Maragogi",
+      "bairro_slug": "praia-de-maragogi"
+    },
+    {
+      "cidade": "Maragogi",
+      "uf": "AL",
+      "cidade_slug": "maragogi",
+      "bairro": "Praia de Peroba",
+      "bairro_slug": "praia-de-peroba"
+    },
+    {
+      "cidade": "Maragogi",
+      "uf": "AL",
+      "cidade_slug": "maragogi",
+      "bairro": "Praia do Camacho",
+      "bairro_slug": "praia-do-camacho"
+    },
+    {
+      "cidade": "Olinda",
+      "uf": "PE",
+      "cidade_slug": "olinda",
+      "bairro": "Bairro Novo",
+      "bairro_slug": "bairro-novo"
+    },
+    {
+      "cidade": "Olinda",
+      "uf": "PE",
+      "cidade_slug": "olinda",
+      "bairro": "Casa Caiada",
+      "bairro_slug": "casa-caiada"
+    },
+    {
+      "cidade": "Olinda",
+      "uf": "PE",
+      "cidade_slug": "olinda",
+      "bairro": "Fragoso",
+      "bairro_slug": "fragoso"
+    },
+    {
+      "cidade": "Olinda",
+      "uf": "PE",
+      "cidade_slug": "olinda",
+      "bairro": "Jardim Atlântico",
+      "bairro_slug": "jardim-atlantico"
+    },
+    {
+      "cidade": "Olinda",
+      "uf": "PE",
+      "cidade_slug": "olinda",
+      "bairro": "Ouro Preto",
+      "bairro_slug": "ouro-preto"
+    },
+    {
+      "cidade": "Olinda",
+      "uf": "PE",
+      "cidade_slug": "olinda",
+      "bairro": "Peixinhos",
+      "bairro_slug": "peixinhos"
+    },
+    {
+      "cidade": "Olinda",
+      "uf": "PE",
+      "cidade_slug": "olinda",
+      "bairro": "Rio Doce",
+      "bairro_slug": "rio-doce"
+    },
+    {
+      "cidade": "Parnamirim",
+      "uf": "PE",
+      "cidade_slug": "parnamirim",
+      "bairro": "Teste",
+      "bairro_slug": "teste"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Centro",
+      "bairro_slug": "centro"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Eco Parque Paineiras",
+      "bairro_slug": "eco-parque-paineiras"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Jaguaribe",
+      "bairro_slug": "jaguaribe"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Janga",
+      "bairro_slug": "janga"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Maranguape I",
+      "bairro_slug": "maranguape-i"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Maranguape II",
+      "bairro_slug": "maranguape-ii"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Maria Farinha",
+      "bairro_slug": "maria-farinha"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Nossa Senhora da Conceição",
+      "bairro_slug": "nossa-senhora-da-conceicao"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Nossa Senhora do Ó",
+      "bairro_slug": "nossa-senhora-do-o"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Pau Amarelo",
+      "bairro_slug": "pau-amarelo"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Pe - 22",
+      "bairro_slug": "pe-22"
+    },
+    {
+      "cidade": "Paulista",
+      "uf": "PE",
+      "cidade_slug": "paulista",
+      "bairro": "Praia da Conceição",
+      "bairro_slug": "praia-da-conceicao"
+    },
+    {
+      "cidade": "Pernambuco",
+      "uf": "PE",
+      "cidade_slug": "pernambuco",
+      "bairro": "A confirmar",
+      "bairro_slug": "a-confirmar"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Aflitos",
+      "bairro_slug": "aflitos"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Apipucos",
+      "bairro_slug": "apipucos"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Aurora",
+      "bairro_slug": "aurora"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Barro",
+      "bairro_slug": "barro"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Boa Viagem",
+      "bairro_slug": "boa-viagem"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Boa Vista",
+      "bairro_slug": "boa-vista"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Campina do Barreto",
+      "bairro_slug": "campina-do-barreto"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Campo Grande",
+      "bairro_slug": "campo-grande"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Casa Amarela",
+      "bairro_slug": "casa-amarela"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Casa Forte",
+      "bairro_slug": "casa-forte"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Caxangá",
+      "bairro_slug": "caxanga"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Centro",
+      "bairro_slug": "centro"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Cidade Universitária",
+      "bairro_slug": "cidade-universitaria"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Cordeiro",
+      "bairro_slug": "cordeiro"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Dois Unidos",
+      "bairro_slug": "dois-unidos"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Encruzilhada",
+      "bairro_slug": "encruzilhada"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Espinheiro",
+      "bairro_slug": "espinheiro"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Graças",
+      "bairro_slug": "gracas"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Guabiraba",
+      "bairro_slug": "guabiraba"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Imbiribeira",
+      "bairro_slug": "imbiribeira"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Iputinga",
+      "bairro_slug": "iputinga"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Jardim São Paulo",
+      "bairro_slug": "jardim-sao-paulo"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Madalena",
+      "bairro_slug": "madalena"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Parnamirim",
+      "bairro_slug": "parnamirim"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Passarinho",
+      "bairro_slug": "passarinho"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Pernambuco",
+      "bairro_slug": "pernambuco"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Piedade",
+      "bairro_slug": "piedade"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Pina",
+      "bairro_slug": "pina"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Poço da Panela",
+      "bairro_slug": "poco-da-panela"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Rosarinho",
+      "bairro_slug": "rosarinho"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Santo Amaro",
+      "bairro_slug": "santo-amaro"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "São José",
+      "bairro_slug": "sao-jose"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Tamarineira",
+      "bairro_slug": "tamarineira"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Teste",
+      "bairro_slug": "teste"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Torre",
+      "bairro_slug": "torre"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Torreão",
+      "bairro_slug": "torreao"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Várzea",
+      "bairro_slug": "varzea"
+    },
+    {
+      "cidade": "Recife",
+      "uf": "PE",
+      "cidade_slug": "recife",
+      "bairro": "Zumbi",
+      "bairro_slug": "zumbi"
+    },
+    {
+      "cidade": "São Lourenço da Mata",
+      "uf": "PE",
+      "cidade_slug": "sao-lourenco-da-mata",
+      "bairro": "Centro",
+      "bairro_slug": "centro"
+    },
+    {
+      "cidade": "Tamandaré",
+      "uf": "PE",
+      "cidade_slug": "tamandare",
+      "bairro": "Av. Beira Mar",
+      "bairro_slug": "av-beira-mar"
+    },
+    {
+      "cidade": "Tamandaré",
+      "uf": "PE",
+      "cidade_slug": "tamandare",
+      "bairro": "Praia das Campas",
+      "bairro_slug": "praia-das-campas"
+    },
+    {
+      "cidade": "Tamandaré",
+      "uf": "PE",
+      "cidade_slug": "tamandare",
+      "bairro": "Praia de Tamandaré",
+      "bairro_slug": "praia-de-tamandare"
+    },
+    {
+      "cidade": "Tamandaré",
+      "uf": "PE",
+      "cidade_slug": "tamandare",
+      "bairro": "Praia dos Carneiros",
+      "bairro_slug": "praia-dos-carneiros"
+    }
+  ]
+}

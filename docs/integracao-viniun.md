@@ -7,13 +7,12 @@ FONTE_IMOVEIS=viniun   # imóveis vêm da Viniun
 FONTE_IMOVEIS=banco    # imóveis vêm do banco (padrão, se a variável não existir)
 ```
 
-Na Vercel, mudar a variável exige um novo deploy. O banco continua sendo usado para login, relatórios, os endereços
-antigos dos imóveis e a cópia das fichas da Viniun (abaixo).
+Na Vercel, mudar a variável exige um novo deploy. No modo Viniun, o banco guarda **só a vitrine da home e os
+usuários do painel** (docs/custos.md).
 
 ## Antes de ligar o modo Viniun
 
-1. Rodar `db/viniun.sql` no Supabase (cria a tabela `viniun_fichas`). Sem ela o site funciona, mas cada atualização do
-   cache baixa as ~330 fichas, uma chamada por imóvel: a primeira visita depois de um deploy espera minutos.
+1. Gerar o arquivo dos endereços antigos (`npm run referencias`, abaixo) e publicá-lo junto com o código.
 2. Rodar `db/vitrine-viniun.sql` no Supabase, para a vitrine do painel aceitar imóveis cadastrados direto na Viniun.
 3. Cadastrar na Vercel `FONTE_IMOVEIS=viniun` e `VINIUN_API_KEY`.
 
@@ -28,16 +27,19 @@ antigos dos imóveis e a cópia das fichas da Viniun (abaixo).
 - O site lê a **ficha completa** de cada imóvel pela "API do site" da Viniun e filtra e ordena em memória, com as mesmas
   regras da busca no banco. A listagem da API não serve sozinha: não traz a situação da obra, e a busca de lá não tem
   todos os filtros e ordenações do site.
-- **Cópia das fichas no banco** (`viniun_fichas`): a cada atualização, o site pede a lista de imóveis com a data de
-  atualização (1 chamada) e só baixa as fichas novas ou alteradas. Se a Viniun sair do ar, vale a última cópia.
-- O catálogo fica num cache compartilhado por 1 hora. **Atualização na hora (cadastrado em 13/11/2026):** na Viniun, um
+- **Sem cópia no banco:** cada remontagem do catálogo baixa as fichas da Viniun (~40 s pelo limite de chamadas), em
+  segundo plano. A antiga tabela `viniun_fichas` não é mais usada e pode ser apagada. Se a Viniun sair do ar, o site
+  continua com o último catálogo guardado no cache.
+- O catálogo fica num cache compartilhado (compactado) por 1 dia. **Atualização na hora (cadastrado em 13/11/2026):** na Viniun, um
   webhook para `https://www.a3imobiliaria.com.br/api/viniun` com os eventos `imovel.publicado`, `imovel.atualizado` e
   `imovel.despublicado`, e coloque o segredo em `VINIUN_WEBHOOK_SECRET`.
 - **Endereços preservados (SEO):** o imóvel que já existia no banco (mesmo código, ex.: `AP0277`) mantém a URL e o id
-  de antes; cidades e bairros também mantêm os slugs. Só imóveis novos, cadastrados direto na Viniun, usam a URL da Viniun.
+  de antes; cidades e bairros também mantêm os slugs. Esses dados ficam em `src/lib/imoveis/viniun/referencias.json`,
+  gerado uma vez do banco antigo com `DATABASE_URL="…" npm run referencias`. Sem o arquivo preenchido, o build falha de
+  propósito (para não publicar endereços trocados). Só imóveis novos, cadastrados direto na Viniun, usam a URL da Viniun.
 - **Painel no modo Viniun:** somem o cadastro de imóveis, as construtoras e os relatórios; o painel abre na vitrine da
   home. Ficam a vitrine e os administradores. Nada é apagado: com `FONTE_IMOVEIS=banco` tudo volta a aparecer. A medição
-  de visitas do site continua rodando nos dois modos, então os relatórios voltam com o histórico completo.
+  de visitas fica desligada por padrão (`COLETA_ATIVA=1` liga).
 - **Vitrine da home:** o imóvel do topo e os destaques são escolhidos no painel (`/admin/vitrine`), nos dois modos. No
   modo Viniun, a lista traz os imóveis publicados lá com foto; enquanto a vitrine nunca foi salva, valem os marcados como
   "Destaque" na Viniun. O imóvel do topo é sempre escolhido no painel (não há opção automática; sem ele a vitrine não

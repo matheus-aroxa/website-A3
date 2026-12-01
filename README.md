@@ -23,7 +23,7 @@ ser o endereço real do site: ele alimenta canonical, Open Graph, sitemap e JSON
 
 | Rota | Conteúdo | Renderização |
 | --- | --- | --- |
-| `/` | Home | Estática (regenera a cada 1h ou via webhook) |
+| `/` | Home | Estática (regenera a cada dia ou na hora, via webhook/painel) |
 | `/imoveis/[categoria]/[tipo]/[cidade]/[bairro]` | Busca. Todos os segmentos são opcionais: `/imoveis`, `/imoveis/venda`, `/imoveis/lancamentos/paulista/jaguaribe`, `/imoveis/apartamentos/recife`… | Shell estático + resultados por streaming (PPR) |
 | `/imovel/[slug]` | Detalhe do imóvel/empreendimento | Estática |
 | `/politica-de-privacidade` | Texto-base LGPD (**revisar com o jurídico**) | Estática |
@@ -73,7 +73,7 @@ anterior (Supremo) e, daí em diante, são mantidos pelo painel `/admin`. Todas 
 - Cada gravação feita pelo painel invalida o cache, e o site se atualiza na hora.
 - `POST /api/revalidar` com `Authorization: Bearer <REVALIDATE_SECRET>` invalida o cache à mão (por exemplo, depois
   de mexer direto no banco).
-- Sem isso, o cache do catálogo expira sozinho a cada hora.
+- Sem isso, o cache do catálogo expira sozinho a cada dia (antes: a cada hora; ver docs/custos.md).
 - Fotos de fora do site precisam ter o host liberado em `src/lib/imoveis/hosts-fotos.ts` (usado por `next.config.ts`).
 
 ## Formulários e contatos

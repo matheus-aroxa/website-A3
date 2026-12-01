@@ -35,7 +35,7 @@ export const DESTAQUES_POR_VEZ = 3
 /** Imóvel publicado (sem desativados), com galeria e textos completos. */
 export async function obterImovelPorSlug(slug: string): Promise<Imovel | null> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return buscarAtivoPorSlug(slug)
 }
@@ -46,7 +46,7 @@ export const obterImovelPorId = buscarAtivoPorId
 /** O mínimo de cada imóvel publicado (para gerar rotas): sem descrição nem galeria. */
 export async function listarIndice(): Promise<IndiceImovel[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return buscarIndice()
 }
@@ -54,7 +54,7 @@ export async function listarIndice(): Promise<IndiceImovel[]> {
 /** Igual ao índice, mais o endereço das fotos (sitemap). */
 export async function listarIndiceComFotos(): Promise<IndiceImovel[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return buscarIndice(true)
 }
@@ -62,28 +62,28 @@ export async function listarIndiceComFotos(): Promise<IndiceImovel[]> {
 /** Todas as páginas de busca com imóveis, já com a principal de cada conjunto de resultados (ver paginas.ts). */
 export async function listarPaginasDeBusca(): Promise<PaginaBusca[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return paginasDeBusca(await buscarIndice())
 }
 
 export async function listarDestaques(): Promise<ImovelResumo[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS, TAG_VITRINE)
   return buscarDestaques(LIMITE_DESTAQUES)
 }
 
 export async function listarCidades(): Promise<Cidade[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return buscarCidades()
 }
 
 export async function listarConstrutoras(): Promise<Construtora[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return buscarConstrutoras()
 }
@@ -92,7 +92,7 @@ export type ResultadoBusca = PaginaResumos
 
 export async function buscarImoveis(filtros: Filtros, pagina: number): Promise<ResultadoBusca> {
   'use cache'
-  cacheLife('minutes')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return buscarPagina(filtros, pagina)
 }
@@ -100,7 +100,7 @@ export async function buscarImoveis(filtros: Filtros, pagina: number): Promise<R
 /** Quantos imóveis existem numa página de busca "limpa" (só os filtros do caminho). */
 export async function contarPorRota(rota: FiltrosRota): Promise<number> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   const { filtros } = lerFiltros(rota, {})
   return contarImoveis(filtros)
@@ -108,7 +108,7 @@ export async function contarPorRota(rota: FiltrosRota): Promise<number> {
 
 export async function listarSemelhantes(imovel: Imovel): Promise<ImovelResumo[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   return buscarSemelhantes(imovel, 3)
 }
@@ -116,7 +116,7 @@ export async function listarSemelhantes(imovel: Imovel): Promise<ImovelResumo[]>
 /** Imóvel do topo da home: o marcado como "herói" ou, na falta, o destaque mais recente. */
 export async function obterImovelHeroi(): Promise<Imovel | null> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS, TAG_VITRINE)
   return buscarHeroi()
 }
