@@ -1,8 +1,9 @@
 // As consultas do site (mesmas assinaturas de consultas.ts) quando o catálogo vem da Viniun.
 // O catálogo inteiro fica num cache remoto, compartilhado por todas as instâncias (a API da Viniun tem limite de
-// chamadas). Ele expira a cada hora e é invalidado pela tag do catálogo (webhook /api/viniun ou POST /api/revalidar).
+// chamadas), compactado. Ele expira a cada dia e é invalidado pela tag do catálogo (webhook /api/viniun ou POST /api/revalidar).
 // Cada atualização só baixa da Viniun as fichas alteradas (fichas.ts).
 import 'server-only'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import { cacheLife, cacheTag } from 'next/cache'
 import type { PaginaResumos } from '../consultas'
 import { agruparCidades, agruparConstrutoras, paginar, paraIndice, paraResumo, porMaisRecente, temFoto } from '../filtragem'
@@ -13,13 +14,40 @@ import { obterVitrine } from '../banco'
 import type { Cidade, Construtora, Imovel, ImovelResumo } from '../tipos'
 import { baixarCatalogo } from './carga'
 
-/** Todos os imóveis publicados no site (inclusive os sem foto, que não aparecem na busca). */
+/**
+ * Todos os imóveis publicados no site (inclusive os sem foto, que não aparecem na busca).
+ *
+ * Dois níveis de cache:
+ * 1. Na memória da instância ("use cache"): as páginas leem o catálogo várias vezes por geração, sem sair do processo.
+ * 2. No cache remoto da Vercel, compartilhado por todas as instâncias e regiões, **compactado** (catalogoCompactado).
+ *    O catálogo em JSON puro passava do tamanho máximo de uma entrada do cache remoto (a Vercel respondia 413), então ele
+ *    nunca ficava guardado: cada instância nova relia todas as fichas do banco (o egress do Supabase) e da Viniun.
+ *
+ * Validade: 1 dia ('days'). Mudanças na Viniun chegam pelo webhook (/api/viniun), que invalida a tag na hora;
+ * a validade só cobre um webhook perdido.
+ */
 export async function catalogo(): Promise<Imovel[]> {
-  'use cache: remote'
-  cacheLife('hours')
+  'use cache'
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
-  return baixarCatalogo()
+  return descompactar(await catalogoCompactado())
 }
+
+/** Acima disso, o cache remoto pode recusar a entrada (413). Só um aviso: o site funciona, só relê mais vezes. */
+const AVISO_BYTES = 1_800_000
+
+async function catalogoCompactado(): Promise<string> {
+  'use cache: remote'
+  cacheLife('days')
+  cacheTag(TAG_IMOVEIS)
+  const compactado = gzipSync(JSON.stringify(await baixarCatalogo()), { level: 9 }).toString('base64')
+  if (compactado.length > AVISO_BYTES) {
+    console.warn(`[viniun] catálogo compactado com ${compactado.length} bytes: pode não caber no cache remoto`)
+  }
+  return compactado
+}
+
+const descompactar = (compactado: string): Imovel[] => JSON.parse(gunzipSync(Buffer.from(compactado, 'base64')).toString('utf8'))
 
 export async function contarImoveis(f: Filtros): Promise<number> {
   return (await buscarPagina(f, 1)).total
@@ -43,13 +71,23 @@ export async function buscarDestaques(limite: number): Promise<ImovelResumo[]> {
  * ordem em que o lote foi processado.
  */
 export async function buscarHeroi(): Promise<Imovel | null> {
-  const [lista, { personalizada, vitrine }] = await Promise.all([catalogo(), obterVitrine()])
+  const [lista, { personalizada, vitrine }] = await Promise.all([catalogo(), vitrineOuPadrao()])
   const escolhido = personalizada && vitrine.heroi ? lista.find((im) => im.id === vitrine.heroi && temFoto(im)) : undefined
   return escolhido ?? (await destaquesEfetivos())[0] ?? porMaisRecente(lista.filter(temFoto))[0] ?? null
 }
 
+/** A vitrine salva no painel; com o banco fora do ar (cota do Supabase), os destaques marcados na Viniun. */
+async function vitrineOuPadrao(): ReturnType<typeof obterVitrine> {
+  try {
+    return await obterVitrine()
+  } catch (erro) {
+    console.error('[vitrine] banco indisponível, usando os destaques da Viniun:', erro)
+    return { personalizada: false, vitrine: { heroi: null, destaques: [] } }
+  }
+}
+
 async function destaquesEfetivos(): Promise<Imovel[]> {
-  const [lista, { personalizada, vitrine }] = await Promise.all([catalogo(), obterVitrine()])
+  const [lista, { personalizada, vitrine }] = await Promise.all([catalogo(), vitrineOuPadrao()])
   if (!personalizada) return porMaisRecente(lista.filter((im) => im.destaque && temFoto(im)))
   const porId = new Map(lista.map((im) => [im.id, im]))
   return vitrine.destaques.flatMap((id) => {

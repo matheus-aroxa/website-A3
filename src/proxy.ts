@@ -17,9 +17,10 @@ const VALIDADE_MS = 10 * 60 * 1000
 const CONFERIR_A_CADA_MS = 5 * 1000
 let cache: { cidades: Cidade[]; expiraEm: number; versao: string; conferidoEm: number } | null = null
 
-// Catálogo na Viniun: não há "versão" barata de conferir, então a lista vale alguns minutos. Um bairro novo pode
-// responder 404 nesse intervalo. Se a Viniun estiver fora do ar, segue com a última lista que deu certo.
-const VALIDADE_VINIUN_MS = 5 * 60 * 1000
+// Catálogo na Viniun: não há "versão" barata de conferir, então a lista vale uma hora (cada recarga consulta o banco e a
+// Viniun, em cada instância). Um bairro novo pode responder 404 nesse intervalo. Se a Viniun estiver fora do ar, segue com
+// a última lista que deu certo.
+const VALIDADE_VINIUN_MS = 60 * 60 * 1000
 let cacheViniun: { cidades: Cidade[]; expiraEm: number } | null = null
 
 async function cidadesDaViniun(): Promise<Cidade[] | null> {

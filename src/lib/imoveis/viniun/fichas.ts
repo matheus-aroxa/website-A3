@@ -41,8 +41,10 @@ async function lerCopia(slugs?: string[]): Promise<{ linhas: Map<string, Linha>;
     )
     return { linhas: new Map(rows.map((r) => [r.slug, r])), ok: true }
   } catch (erro) {
-    if (semTabela(erro)) return { linhas: new Map(), ok: false }
-    throw erro
+    // Sem a tabela, ou com o banco fora do ar/bloqueado (cota do Supabase): segue sem a cópia, baixando tudo da Viniun.
+    // É mais lento, mas o site continua no ar.
+    if (!semTabela(erro)) console.error('[viniun] cópia das fichas indisponível, baixando tudo da Viniun:', erro)
+    return { linhas: new Map(), ok: false }
   }
 }
 

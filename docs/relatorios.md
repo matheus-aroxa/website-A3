@@ -24,7 +24,7 @@ vai na URL (`?p=7d` ou `?de=2026-10-01&ate=2026-10-27`) e é mantido ao trocar d
 ## Como a medição funciona
 
 1. O componente `Rastreador` (no layout) manda um aviso para `POST /api/coleta` a cada página aberta, clique em contato, busca etc.
-   Só o site publicado (`VERCEL_ENV=production`) mede; prévias e `localhost` não. Para testar na máquina: `COLETA_ATIVA=1`.
+   **Desligada por padrão** (custo: ver docs/custos.md). Para ligar no site publicado: `COLETA_ATIVA=1` na Vercel (produção). Prévias nunca medem; na máquina local, `COLETA_ATIVA=1` liga para testar.
 2. A rota responde `204` na hora e grava depois (`after()`), então não atrasa ninguém. As páginas continuam estáticas.
 3. Os eventos vão para a tabela `eventos`. Um resumo por dia e dimensão vai para `resumo_diario`, que é o que os relatórios leem.
 4. O resumo se atualiza sozinho: ao abrir um relatório e de tempos em tempos quando chegam eventos. Não há agendamento (cron).

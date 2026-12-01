@@ -23,7 +23,7 @@ export interface ResumoInternacional extends ImovelResumo {
 /** Todos os imóveis do recorte, do mais recente para o mais antigo. */
 export async function listarImoveisInternacionais(): Promise<ResumoInternacional[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   const [{ itens }, indice] = await Promise.all([
     buscarPagina({ ...FILTROS_PADRAO, categoria: 'venda', ordem: 'recentes' }, 1, 100_000),
@@ -39,7 +39,7 @@ export async function listarImoveisInternacionais(): Promise<ResumoInternacional
 /** Destaques da área internacional: os da vitrine da home que estão no recorte; faltando, completa com os mais recentes. */
 export async function listarDestaquesInternacionais(quantos = 6): Promise<ResumoInternacional[]> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS, TAG_VITRINE)
   const [destaques, todos] = await Promise.all([listarDestaques(), listarImoveisInternacionais()])
   const porSlug = new Map(todos.map((im) => [im.slug, im]))
@@ -56,7 +56,7 @@ export interface ImovelInternacional extends Imovel {
 /** Ficha do imóvel no idioma, ou `null` se ele não existe, saiu do site ou está fora do recorte. */
 export async function obterImovelInternacional(slug: string, idioma: Idioma): Promise<ImovelInternacional | null> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   cacheTag(TAG_IMOVEIS)
   const im = await obterImovelPorSlug(slug)
   if (!im || !noRecorteInternacional(im)) return null

@@ -44,7 +44,7 @@ function lerArquivo(csv: string) {
 
 export async function obterCotacoes(): Promise<Partial<Record<Moeda, Cotacao>>> {
   'use cache'
-  cacheLife('hours')
+  cacheLife('days')
   for (let atras = 0; atras <= DIAS_PARA_TRAS; atras++) {
     const dia = diaEmBrasilia(atras)
     try {

@@ -121,7 +121,7 @@ A conversão usa a taxa de venda do fechamento do Banco Central (arquivo públic
 coroas e as outras moedas com PTAX, é a própria PTAX; para as demais, a taxa que o Banco Central calcula pela paridade com o
 dólar. O preço é arredondado ao milhar (nas moedas de valores muito grandes, como iene, won e rupia, a quatro algarismos).
 Não aparecem o valor em reais nem menção a conversão ou aproximação (decisão da A3, 16/11/2026); a nota "o preço pode mudar
-conforme a tabela da construtora" continua. A cotação é relida a cada hora; antes da publicação do dia (por volta das 13h),
+conforme a tabela da construtora" continua. A cotação é relida uma vez por dia; antes da publicação do dia (por volta das 13h),
 em fim de semana e feriado, vale o último dia útil. Se o arquivo do Banco Central não vier, sai o preço em reais, o único
 disponível (`precoNoIdioma`, em `src/lib/internacional/formato.ts`). Os dados estruturados (JSON-LD), que não aparecem na
 página, continuam com o preço em reais, que é o valor real da oferta.
