@@ -21,18 +21,28 @@ usuários do painel** (docs/custos.md).
 | `FONTE_IMOVEIS` | `banco` ou `viniun` |
 | `VINIUN_API_KEY` | Chave secreta "Site A3 (leitura de imóveis)", só leitura (Painel Viniun › Integrações › API & Webhooks) |
 | `VINIUN_WEBHOOK_SECRET` | Opcional. Segredo do webhook (abaixo) |
+| `BLOB_READ_WRITE_TOKEN` | Criada pela Vercel ao conectar o Blob store privado `website-a3-catalogo` (retrato do catálogo) |
+| `CRON_SECRET` | Protege `/api/viniun/atualizar` (cron diário e atualização à mão). Valor aleatório: `openssl rand -hex 32` |
 
 ## Como funciona
 
 - O site lê a **ficha completa** de cada imóvel pela "API do site" da Viniun e filtra e ordena em memória, com as mesmas
   regras da busca no banco. A listagem da API não serve sozinha: não traz a situação da obra, e a busca de lá não tem
   todos os filtros e ordenações do site.
-- **Sem cópia no banco:** cada remontagem do catálogo baixa as fichas da Viniun (~40 s pelo limite de chamadas), em
-  segundo plano. A antiga tabela `viniun_fichas` não é mais usada e pode ser apagada. Se a Viniun sair do ar, o site
-  continua com o último catálogo guardado no cache.
-- O catálogo fica num cache compartilhado (compactado) por 1 dia. **Atualização na hora (cadastrado em 13/11/2026):** na Viniun, um
-  webhook para `https://www.a3imobiliaria.com.br/api/viniun` com os eventos `imovel.publicado`, `imovel.atualizado` e
-  `imovel.despublicado`, e coloque o segredo em `VINIUN_WEBHOOK_SECRET`.
+- **Visitantes nunca chamam a Viniun.** Só a atualização (`src/lib/imoveis/viniun/atualizacao.ts`) fala com ela e
+  grava um retrato do catálogo (as fichas cruas, compactadas) no Vercel Blob (`viniun/catalogo.json.gz`, store privado).
+  As páginas e o proxy só leem esse retrato. Se a Viniun falhar no meio de uma atualização, nada é gravado e o site
+  segue com o retrato anterior. (Antes de 09/12/2026, o visitante que encontrava o cache vazio montava o catálogo com
+  ~370 chamadas; várias instâncias juntas passavam do limite de 600/min, a Viniun respondia 429 e o site caía.)
+- **Atualização incremental:** a atualização lista os slugs (com `atualizado_em`) e só baixa as fichas novas ou
+  alteradas desde o último retrato; as outras são reaproveitadas. A primeira, sem retrato, baixa todas (~40 s).
+- **Quando atualiza:** no cron diário da Vercel (`vercel.json`, 09:17 UTC) e logo depois de cada webhook da Viniun
+  (abaixo). Webhooks em rajada viram uma atualização só. À mão:
+  `curl -H "Authorization: Bearer $CRON_SECRET" https://www.a3imobiliaria.com.br/api/viniun/atualizar`.
+- **Sem cópia no banco:** a antiga tabela `viniun_fichas` não é mais usada e pode ser apagada.
+- O catálogo convertido fica num cache compartilhado (compactado) por 1 dia, invalidado a cada retrato novo.
+  **Webhook (cadastrado em 13/11/2026):** na Viniun, um webhook para `https://www.a3imobiliaria.com.br/api/viniun` com os
+  eventos `imovel.publicado`, `imovel.atualizado` e `imovel.despublicado`, e o segredo em `VINIUN_WEBHOOK_SECRET`.
 - **Endereços preservados (SEO):** o imóvel que já existia no banco (mesmo código, ex.: `AP0277`) mantém a URL e o id
   de antes; cidades e bairros também mantêm os slugs. Esses dados ficam em `src/lib/imoveis/viniun/referencias.json`,
   gerado uma vez do banco antigo com `DATABASE_URL="…" npm run referencias`. Sem o arquivo preenchido, o build falha de

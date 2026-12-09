@@ -17,11 +17,13 @@ const VALIDADE_MS = 10 * 60 * 1000
 const CONFERIR_A_CADA_MS = 5 * 1000
 let cache: { cidades: Cidade[]; expiraEm: number; versao: string; conferidoEm: number } | null = null
 
-// Catálogo na Viniun: não há "versão" barata de conferir, então a lista vale uma hora (cada recarga consulta o banco e a
-// Viniun, em cada instância). Um bairro novo pode responder 404 nesse intervalo. Se a Viniun estiver fora do ar, segue com
-// a última lista que deu certo.
+// Catálogo na Viniun: não há "versão" barata de conferir, então a lista vale uma hora em cada instância. Ela vem do
+// retrato do catálogo no Blob (viniun/instantaneo.ts), não da Viniun. Um bairro novo pode responder 404 nesse intervalo.
+// Se a leitura falhar, segue com a última lista que deu certo e só tenta de novo depois de 30 s (mesmo sem lista
+// nenhuma: sem essa pausa, cada requisição de uma instância nova tentava de novo).
 const VALIDADE_VINIUN_MS = 60 * 60 * 1000
-let cacheViniun: { cidades: Cidade[]; expiraEm: number } | null = null
+const ESPERA_APOS_FALHA_MS = 30_000
+let cacheViniun: { cidades: Cidade[] | null; expiraEm: number } | null = null
 
 async function cidadesDaViniun(): Promise<Cidade[] | null> {
   const agora = Date.now()
@@ -29,9 +31,8 @@ async function cidadesDaViniun(): Promise<Cidade[] | null> {
   try {
     cacheViniun = { cidades: await baixarCidades(), expiraEm: agora + VALIDADE_VINIUN_MS }
   } catch (erro) {
-    console.error('[proxy] cidades da Viniun:', erro)
-    if (!cacheViniun) return null
-    cacheViniun.expiraEm = agora + 30_000
+    console.error('[proxy] cidades do catálogo da Viniun:', erro)
+    cacheViniun = { cidades: cacheViniun?.cidades ?? null, expiraEm: agora + ESPERA_APOS_FALHA_MS }
   }
   return cacheViniun.cidades
 }

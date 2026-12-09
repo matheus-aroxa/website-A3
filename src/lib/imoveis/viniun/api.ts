@@ -1,6 +1,7 @@
 // Cliente da "API do site" da Viniun (CRM da A3). Documentação: https://novo.viniun.com.br/docs/site-api
 // (OpenAPI em https://novo.viniun.com.br/api/v1/site-api/openapi.json). Só leitura: a chave tem imoveis:ler e site:ler.
 // Limite da Viniun: 600 chamadas por minuto por chave. O ritmo daqui fica abaixo disso, e um 429 espera o Retry-After.
+// Só a atualização do catálogo (viniun/atualizacao.ts) chama a Viniun: os visitantes leem o retrato salvo (instantaneo.ts).
 import 'server-only'
 
 const URL_PADRAO = 'https://novo.viniun.com.br/api/v1/site-api'
@@ -114,13 +115,20 @@ function configuracao() {
   return { chave, base: (process.env.VINIUN_API_URL?.trim() || URL_PADRAO).replace(/\/$/, '') }
 }
 
-// Fila do processo: cada chamada sai no mínimo INTERVALO_MS depois da anterior.
-let proximaVez = 0
+// Fila do processo: cada chamada sai no mínimo INTERVALO_MS depois da anterior. Fica em globalThis porque o Next pode
+// carregar este módulo mais de uma vez no mesmo processo (um bundle por camada); com uma fila por cópia, o ritmo somado
+// passava do limite da Viniun (429 em 12/2026). Depois de um 429, todas as chamadas esperam o Retry-After.
+const fila = ((globalThis as { __filaViniun?: { proximaVez: number } }).__filaViniun ??= { proximaVez: 0 })
 async function aguardarVez() {
   const agora = Date.now()
-  const minha = Math.max(agora, proximaVez)
-  proximaVez = minha + INTERVALO_MS
+  const minha = Math.max(agora, fila.proximaVez)
+  fila.proximaVez = minha + INTERVALO_MS
   if (minha > agora) await new Promise((r) => setTimeout(r, minha - agora))
+}
+
+/** Segura a fila inteira por `ms` (depois de um 429, ninguém do processo chama a Viniun antes disso). */
+function pausarFila(ms: number) {
+  fila.proximaVez = Math.max(fila.proximaVez, Date.now() + ms)
 }
 
 const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -151,7 +159,9 @@ export async function lerViniun<T>(caminho: string, parametros: Record<string, s
     if (resposta.status === 404) return null
     if ((resposta.status === 429 || resposta.status >= 500) && tentativa < TENTATIVAS) {
       const retry = Number(resposta.headers.get('retry-after'))
-      await esperar(Number.isFinite(retry) && retry > 0 ? retry * 1000 : 2000 * tentativa)
+      const pausa = Number.isFinite(retry) && retry > 0 ? retry * 1000 : 5000 * tentativa
+      if (resposta.status === 429) pausarFila(pausa)
+      else await esperar(pausa)
       continue
     }
     throw new ErroViniun(`Viniun respondeu ${resposta.status} em ${url.pathname}`, resposta.status)

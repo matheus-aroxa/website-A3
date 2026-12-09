@@ -1,13 +1,16 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
-import { revalidateTag } from 'next/cache'
-import type { NextRequest } from 'next/server'
-import { TAG_IMOVEIS } from '@/lib/imoveis/fonte'
+import { after, type NextRequest } from 'next/server'
+import { atualizarCatalogo } from '@/lib/imoveis/viniun/atualizacao'
 
 const EVENTOS_DO_CATALOGO = ['imovel.publicado', 'imovel.atualizado', 'imovel.despublicado']
 
+// A primeira atualização (sem retrato) baixa todas as fichas: ~40 s.
+export const maxDuration = 300
+
 /**
  * Webhook da Viniun (Painel › Integrações › API & Webhooks › Webhooks), com os eventos imovel.publicado,
- * imovel.atualizado e imovel.despublicado: o site relê o catálogo na hora, em vez de esperar o cache expirar (1 h).
+ * imovel.atualizado e imovel.despublicado: o site atualiza o retrato do catálogo (só as fichas que mudaram) logo depois
+ * de responder, em vez de esperar o cron diário. Webhooks em rajada viram uma atualização só (viniun/atualizacao.ts).
  *   POST /api/viniun   X-Viniun-Assinatura: HMAC-SHA256 (hex) do corpo, com o segredo do webhook (VINIUN_WEBHOOK_SECRET).
  */
 export async function POST(request: NextRequest) {
@@ -27,6 +30,6 @@ export async function POST(request: NextRequest) {
   }
   if (!evento || !EVENTOS_DO_CATALOGO.includes(evento)) return Response.json({ ok: true, ignorado: evento ?? null })
 
-  revalidateTag(TAG_IMOVEIS, 'max')
-  return Response.json({ ok: true, revalidado: TAG_IMOVEIS })
+  after(() => atualizarCatalogo().catch((erro) => console.error('[viniun] atualização pelo webhook falhou:', erro)))
+  return Response.json({ ok: true, atualizando: true })
 }

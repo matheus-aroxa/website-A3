@@ -1,7 +1,8 @@
 // As consultas do site (mesmas assinaturas de consultas.ts) quando o catálogo vem da Viniun.
-// O catálogo inteiro fica num cache remoto, compartilhado por todas as instâncias (a API da Viniun tem limite de
-// chamadas), compactado. Ele expira a cada dia e é invalidado pela tag do catálogo (webhook /api/viniun ou POST /api/revalidar).
-// Cada atualização só baixa da Viniun as fichas alteradas (fichas.ts).
+// O catálogo vem do retrato salvo no Blob (viniun/instantaneo.ts), que só a atualização grava (viniun/atualizacao.ts:
+// cron diário e webhook /api/viniun). Aqui ele fica num cache remoto, compartilhado por todas as instâncias, compactado,
+// invalidado pela tag do catálogo quando a atualização grava um retrato novo (ou por POST /api/revalidar).
+// Uma falta de cache custa uma leitura do Blob, nunca chamadas à Viniun.
 import 'server-only'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { cacheLife, cacheTag } from 'next/cache'
@@ -20,11 +21,10 @@ import { baixarCatalogo } from './carga'
  * Dois níveis de cache:
  * 1. Na memória da instância ("use cache"): as páginas leem o catálogo várias vezes por geração, sem sair do processo.
  * 2. No cache remoto da Vercel, compartilhado por todas as instâncias e regiões, **compactado** (catalogoCompactado).
- *    O catálogo em JSON puro passava do tamanho máximo de uma entrada do cache remoto (a Vercel respondia 413), então ele
- *    nunca ficava guardado: cada instância nova relia todas as fichas do banco (o egress do Supabase) e da Viniun.
+ *    O catálogo em JSON puro passava do tamanho máximo de uma entrada do cache remoto (a Vercel respondia 413).
  *
- * Validade: 1 dia ('days'). Mudanças na Viniun chegam pelo webhook (/api/viniun), que invalida a tag na hora;
- * a validade só cobre um webhook perdido.
+ * Validade: 1 dia ('days'). Mudanças na Viniun chegam pelo webhook (/api/viniun), que atualiza o retrato e invalida a
+ * tag; o cron diário cobre um webhook perdido.
  */
 export async function catalogo(): Promise<Imovel[]> {
   'use cache'

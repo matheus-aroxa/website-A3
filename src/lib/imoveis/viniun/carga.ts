@@ -1,54 +1,54 @@
-// Leitura do catálogo inteiro da Viniun, sem o cache do Next (que fica em viniun/consultas.ts).
-// A busca da Viniun não tem todos os filtros e a ordenação do site, e a listagem não traz a situação da obra: por isso o
-// site usa a ficha completa de cada imóvel e filtra em memória (filtragem.ts). Tudo vem da Viniun; do nosso lado, só o
-// arquivo de referências (endereços antigos, referencias.json). O banco não entra aqui.
+// Leitura do catálogo inteiro, sem o cache do Next (que fica em viniun/consultas.ts).
+// As fichas vêm do retrato salvo no Blob (instantaneo.ts), que só a atualização (atualizacao.ts) grava: abrir uma
+// página nunca chama a Viniun. A busca da Viniun não tem todos os filtros e a ordenação do site, e a listagem não traz a
+// situação da obra: por isso o site usa a ficha completa de cada imóvel e filtra em memória (filtragem.ts).
+// Do nosso lado, só o arquivo de referências (endereços antigos, referencias.json). O banco não entra aqui.
 import 'server-only'
 import { agruparCidades } from '../filtragem'
 import type { Imovel } from '../tipos'
-import { lerFichas, lerLocais } from './fichas'
-import { localDoSite, paraImovel, tipoDoSite } from './mapeamento'
+import { atualizarCatalogo } from './atualizacao'
+import { lerInstantaneo } from './instantaneo'
+import { paraImovel } from './mapeamento'
 import { lerReferencias } from './referencias'
 
 async function montarCatalogo(): Promise<Imovel[]> {
   const hoje = new Date().toISOString().slice(0, 10)
-  const [fichas, refs] = await Promise.all([lerFichas(), lerReferencias()])
+  const refs = await lerReferencias()
+  let instantaneo = await lerInstantaneo()
+  if (!instantaneo) {
+    // Só antes da primeira atualização (store novo, ou ambiente local): monta o retrato uma vez e segue.
+    console.warn('[viniun] sem retrato do catálogo no Blob: atualizando agora')
+    await atualizarCatalogo()
+    instantaneo = await lerInstantaneo()
+    if (!instantaneo) throw new Error('[viniun] o retrato do catálogo não foi gravado')
+  }
   const imoveis: Imovel[] = []
   const slugs = new Set<string>()
-  for (const { ficha, mcmv } of fichas) {
+  for (const { ficha, mcmv } of instantaneo.fichas) {
     const imovel = paraImovel(ficha, mcmv, refs, hoje)
-    if (!imovel) {
-      console.warn(`[viniun] ${ficha.codigo ?? ficha.id} fora do site: tipo "${ficha.tipo?.slug}" ou sem cidade`)
-      continue
-    }
+    if (!imovel) continue
     // O mesmo código duas vezes na Viniun daria dois anúncios no mesmo endereço: vale o primeiro.
-    if (slugs.has(imovel.slug)) {
-      console.warn(`[viniun] ${imovel.codigo} repetido na Viniun: só um aparece no site`)
-      continue
-    }
+    if (slugs.has(imovel.slug)) continue
     slugs.add(imovel.slug)
     imoveis.push(imovel)
   }
   return imoveis
 }
 
-// Várias páginas pedem o catálogo ao mesmo tempo quando o cache está vazio (no build, por exemplo):
-// uma carga só por processo, que todas aguardam.
-let emAndamento: Promise<Imovel[]> | null = null
+// Várias páginas pedem o catálogo ao mesmo tempo quando o cache está vazio: uma leitura só por processo, que todas
+// aguardam (em globalThis: o Next pode carregar este módulo mais de uma vez no mesmo processo).
+const leitura = ((globalThis as { __leituraCatalogo?: { emAndamento: Promise<Imovel[]> | null } }).__leituraCatalogo ??= {
+  emAndamento: null,
+})
 
 export function baixarCatalogo(): Promise<Imovel[]> {
-  emAndamento ??= montarCatalogo().finally(() => {
-    emAndamento = null
+  leitura.emAndamento ??= montarCatalogo().finally(() => {
+    leitura.emAndamento = null
   })
-  return emAndamento
+  return leitura.emAndamento
 }
 
-/** Só as cidades e bairros (para o proxy validar as URLs de busca), sem abrir as fichas. */
+/** Só as cidades e bairros (para o proxy validar as URLs de busca), do mesmo retrato. */
 export async function baixarCidades() {
-  const [locais, refs] = await Promise.all([lerLocais(), lerReferencias()])
-  return agruparCidades(
-    locais.flatMap((l) => {
-      const local = tipoDoSite(l.tipo_slug) ? localDoSite(l, refs) : null
-      return local ? [{ local }] : []
-    }),
-  )
+  return agruparCidades(await baixarCatalogo())
 }
