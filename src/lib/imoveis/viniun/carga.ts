@@ -6,7 +6,7 @@
 import 'server-only'
 import { agruparCidades } from '../filtragem'
 import type { Imovel } from '../tipos'
-import { atualizarCatalogo } from './atualizacao'
+import { atualizarCatalogo, primeiroRetratoNoBuild } from './atualizacao'
 import { lerInstantaneo } from './instantaneo'
 import { paraImovel } from './mapeamento'
 import { lerReferencias } from './referencias'
@@ -16,10 +16,12 @@ async function montarCatalogo(): Promise<Imovel[]> {
   const refs = await lerReferencias()
   let instantaneo = await lerInstantaneo()
   if (!instantaneo) {
-    // Só antes da primeira atualização (store novo, ou ambiente local): monta o retrato uma vez e segue.
-    console.warn('[viniun] sem retrato do catálogo no Blob: atualizando agora')
-    await atualizarCatalogo({ revalidar: false })
-    instantaneo = await lerInstantaneo()
+    // Só antes da primeira atualização (store novo). Em produção, um visitante nunca baixa o catálogo da Viniun (era o
+    // que derrubava o site): o retrato é montado no build ou por /api/viniun/atualizar.
+    if (process.env.NEXT_PHASE === 'phase-production-build') await primeiroRetratoNoBuild()
+    else if (process.env.NODE_ENV !== 'production') await atualizarCatalogo({ revalidar: false })
+    else throw new Error('[viniun] sem retrato do catálogo no Blob: chame /api/viniun/atualizar')
+    instantaneo = await lerInstantaneo({ fresco: true })
     if (!instantaneo) throw new Error('[viniun] o retrato do catálogo não foi gravado')
   }
   const imoveis: Imovel[] = []

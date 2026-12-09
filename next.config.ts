@@ -5,9 +5,10 @@ const nextConfig: NextConfig = {
   // Shell estático + streaming (Partial Prerendering). Páginas de imóvel e a home
   // saem 100% estáticas; a busca entrega o shell na hora e transmite os resultados.
   cacheComponents: true,
-  // Com o catálogo na Viniun (docs/integracao-viniun.md), a primeira carga com a cópia das fichas vazia baixa ~330 fichas
-  // (~40 s, pelo limite de chamadas deles). O padrão (60 s, e 54 s para cada "use cache") fica justo demais.
-  staticPageGenerationTimeout: 180,
+  // Com o catálogo na Viniun (docs/integracao-viniun.md), o build sem retrato no Blob baixa ~370 fichas num processo
+  // enquanto os outros esperam (~40 s, ou bem mais se a chave estiver concorrida). O padrão (60 s, e 54 s para cada
+  // "use cache") fica justo demais.
+  staticPageGenerationTimeout: 600,
   partialPrefetching: true,
   experimental: {
     // 404 de endereços sem rota (app/global-not-found.tsx): há dois layouts raiz, o do site em português e o da área internacional.

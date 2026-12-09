@@ -57,3 +57,37 @@ export function atualizarCatalogo({ revalidar = true } = {}): Promise<ResultadoA
   estado.atual = rodar()
   return estado.atual
 }
+
+/**
+ * Primeiro retrato, quando o build roda sem nenhum no Blob (store novo). O build renderiza as páginas em vários
+ * processos ao mesmo tempo: só um deles (o que cria a trava em /tmp, compartilhado pelos processos do mesmo build)
+ * baixa o catálogo da Viniun; os outros esperam o retrato aparecer no Blob.
+ */
+export async function primeiroRetratoNoBuild(): Promise<void> {
+  const { mkdir, open, readFile, writeFile } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const path = await import('node:path')
+  const pasta = path.join(tmpdir(), `viniun-retrato-${process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? 'local'}`)
+  await mkdir(pasta, { recursive: true })
+  const trava = path.join(pasta, 'trava')
+  const fim = path.join(pasta, 'fim')
+  try {
+    await (await open(trava, 'wx')).close()
+  } catch {
+    // Outro processo está baixando: espera ele terminar (até ~9 min, abaixo do staticPageGenerationTimeout).
+    for (let i = 0; i < 270; i++) {
+      const estado = await readFile(fim, 'utf8').catch(() => null)
+      if (estado === 'ok') return
+      if (estado !== null) throw new Error(`[viniun] o primeiro retrato falhou em outro processo do build: ${estado}`)
+      await new Promise((r) => setTimeout(r, 2000))
+    }
+    throw new Error('[viniun] tempo esgotado esperando o primeiro retrato')
+  }
+  try {
+    await atualizarCatalogo({ revalidar: false })
+    await writeFile(fim, 'ok')
+  } catch (erro) {
+    await writeFile(fim, String(erro))
+    throw erro
+  }
+}

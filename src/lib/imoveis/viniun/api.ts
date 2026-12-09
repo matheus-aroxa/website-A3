@@ -7,7 +7,8 @@ import 'server-only'
 const URL_PADRAO = 'https://novo.viniun.com.br/api/v1/site-api'
 /** Intervalo mínimo entre duas chamadas do mesmo processo (~9 por segundo, 545 por minuto: abaixo dos 600 da Viniun). */
 const INTERVALO_MS = 110
-const TENTATIVAS = 4
+/** No build ninguém está esperando, e a produção pode estar usando a mesma chave: insiste mais. */
+const TENTATIVAS = process.env.NEXT_PHASE === 'phase-production-build' ? 12 : 4
 const TEMPO_LIMITE_MS = 20_000
 
 // ---------- Formato das respostas (só os campos que o site usa) ----------
