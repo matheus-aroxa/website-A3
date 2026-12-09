@@ -18,10 +18,9 @@
 | `DATABASE_URL` | **Transaction pooler** do Supabase: `postgresql://postgres.<projeto>:<senha>@aws-1-sa-east-1.pooler.supabase.com:6543/postgres` |
 | `NEXT_PUBLIC_SITE_URL` | **Obrigatória.** O endereço público com `https://` e sem barra no fim, por exemplo `https://www.seudominio.com.br`. Alimenta o `canonical`, o sitemap, o `robots.txt`, o Open Graph e os dados estruturados |
 | `CRON_SECRET` | Protege o cron `/api/viniun/atualizar` (a Vercel o envia sozinha). `openssl rand -hex 32` |
-| `BLOB_READ_WRITE_TOKEN` | Criada ao conectar o Blob store `website-a3-catalogo` ao projeto (retrato do catálogo da Viniun) |
 | `REVALIDATE_SECRET` | Segredo da rota `POST /api/revalidar`. Gere um valor aleatório: `openssl rand -hex 32` |
 | `GOOGLE_SITE_VERIFICATION` | Opcional: código de verificação do Search Console |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Chave do usuário IAM do site (`s3:PutObject`/`DeleteObject` em `imoveis/*` e `empreendimentos/*`, `s3:ListBucket`): docs/fotos-s3.md |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Chave do usuário IAM do site (`s3:PutObject`/`DeleteObject` em `imoveis/*` e `empreendimentos/*`, `s3:ListBucket`; e `s3:GetObject`/`PutObject` em `catalogo/*`, o retrato do catálogo da Viniun): docs/fotos-s3.md |
 | `AWS_REGION` | `sa-east-1` |
 
 Marque a `DATABASE_URL` para **Production, Preview e Development**: o build também consulta o banco (gera as páginas).

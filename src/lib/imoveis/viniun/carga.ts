@@ -1,5 +1,5 @@
 // Leitura do catálogo inteiro, sem o cache do Next (que fica em viniun/consultas.ts).
-// As fichas vêm do retrato salvo no Blob (instantaneo.ts), que só a atualização (atualizacao.ts) grava: abrir uma
+// As fichas vêm do retrato salvo no S3 (instantaneo.ts), que só a atualização (atualizacao.ts) grava: abrir uma
 // página nunca chama a Viniun. A busca da Viniun não tem todos os filtros e a ordenação do site, e a listagem não traz a
 // situação da obra: por isso o site usa a ficha completa de cada imóvel e filtra em memória (filtragem.ts).
 // Do nosso lado, só o arquivo de referências (endereços antigos, referencias.json). O banco não entra aqui.
@@ -20,7 +20,7 @@ async function montarCatalogo(): Promise<Imovel[]> {
     // que derrubava o site): o retrato é montado no build ou por /api/viniun/atualizar.
     if (process.env.NEXT_PHASE === 'phase-production-build') await primeiroRetratoNoBuild()
     else if (process.env.NODE_ENV !== 'production') await atualizarCatalogo({ revalidar: false })
-    else throw new Error('[viniun] sem retrato do catálogo no Blob: chame /api/viniun/atualizar')
+    else throw new Error('[viniun] sem retrato do catálogo no S3: chame /api/viniun/atualizar')
     instantaneo = await lerInstantaneo({ fresco: true })
     if (!instantaneo) throw new Error('[viniun] o retrato do catálogo não foi gravado')
   }

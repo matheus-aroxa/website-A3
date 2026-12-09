@@ -1,8 +1,8 @@
 // As consultas do site (mesmas assinaturas de consultas.ts) quando o catálogo vem da Viniun.
-// O catálogo vem do retrato salvo no Blob (viniun/instantaneo.ts), que só a atualização grava (viniun/atualizacao.ts:
+// O catálogo vem do retrato salvo no S3 (viniun/instantaneo.ts), que só a atualização grava (viniun/atualizacao.ts:
 // cron diário e webhook /api/viniun). Aqui ele fica num cache remoto, compartilhado por todas as instâncias, compactado,
 // invalidado pela tag do catálogo quando a atualização grava um retrato novo (ou por POST /api/revalidar).
-// Uma falta de cache custa uma leitura do Blob, nunca chamadas à Viniun.
+// Uma falta de cache custa uma leitura do S3, nunca chamadas à Viniun.
 import 'server-only'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { cacheLife, cacheTag } from 'next/cache'

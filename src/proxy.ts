@@ -18,7 +18,7 @@ const CONFERIR_A_CADA_MS = 5 * 1000
 let cache: { cidades: Cidade[]; expiraEm: number; versao: string; conferidoEm: number } | null = null
 
 // Catálogo na Viniun: não há "versão" barata de conferir, então a lista vale uma hora em cada instância. Ela vem do
-// retrato do catálogo no Blob (viniun/instantaneo.ts), não da Viniun. Um bairro novo pode responder 404 nesse intervalo.
+// retrato do catálogo no S3 (viniun/instantaneo.ts), não da Viniun. Um bairro novo pode responder 404 nesse intervalo.
 // Se a leitura falhar, segue com a última lista que deu certo e só tenta de novo depois de 30 s (mesmo sem lista
 // nenhuma: sem essa pausa, cada requisição de uma instância nova tentava de novo).
 const VALIDADE_VINIUN_MS = 60 * 60 * 1000

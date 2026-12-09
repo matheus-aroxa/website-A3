@@ -21,7 +21,6 @@ usuários do painel** (docs/custos.md).
 | `FONTE_IMOVEIS` | `banco` ou `viniun` |
 | `VINIUN_API_KEY` | Chave secreta "Site A3 (leitura de imóveis)", só leitura (Painel Viniun › Integrações › API & Webhooks) |
 | `VINIUN_WEBHOOK_SECRET` | Opcional. Segredo do webhook (abaixo) |
-| `BLOB_READ_WRITE_TOKEN` | Criada pela Vercel ao conectar o Blob store privado `website-a3-catalogo` (retrato do catálogo) |
 | `CRON_SECRET` | Protege `/api/viniun/atualizar` (cron diário e atualização à mão). Valor aleatório: `openssl rand -hex 32` |
 
 ## Como funciona
@@ -30,7 +29,8 @@ usuários do painel** (docs/custos.md).
   regras da busca no banco. A listagem da API não serve sozinha: não traz a situação da obra, e a busca de lá não tem
   todos os filtros e ordenações do site.
 - **Visitantes nunca chamam a Viniun.** Só a atualização (`src/lib/imoveis/viniun/atualizacao.ts`) fala com ela e
-  grava um retrato do catálogo (as fichas cruas, compactadas) no Vercel Blob (`viniun/catalogo.json.gz`, store privado).
+  grava um retrato do catálogo (as fichas cruas, compactadas) no S3 (`s3://a3-imoveis-fotos/catalogo/viniun.json.gz`, fora das pastas
+  públicas), com as credenciais AWS das fotos. (O Vercel Blob foi tentado e respondia 429 no build.)
   As páginas e o proxy só leem esse retrato. Se a Viniun falhar no meio de uma atualização, nada é gravado e o site
   segue com o retrato anterior. (Antes de 09/12/2026, o visitante que encontrava o cache vazio montava o catálogo com
   ~370 chamadas; várias instâncias juntas passavam do limite de 600/min, a Viniun respondia 429 e o site caía.)

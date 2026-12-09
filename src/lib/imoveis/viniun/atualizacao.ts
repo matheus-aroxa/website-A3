@@ -1,6 +1,6 @@
 // Atualização do catálogo: a ÚNICA parte do site que chama a Viniun. Roda no cron diário (/api/viniun/atualizar) e
 // depois de cada webhook da Viniun (/api/viniun), nunca na requisição de um visitante.
-// Baixa só as fichas que mudaram, grava o retrato no Blob (instantaneo.ts) e invalida o cache do catálogo.
+// Baixa só as fichas que mudaram, grava o retrato no S3 (instantaneo.ts) e invalida o cache do catálogo.
 // Se a Viniun falhar no meio (429, fora do ar), nada é gravado: o site segue com o retrato anterior.
 import 'server-only'
 import { revalidateTag } from 'next/cache'
@@ -59,9 +59,9 @@ export function atualizarCatalogo({ revalidar = true } = {}): Promise<ResultadoA
 }
 
 /**
- * Primeiro retrato, quando o build roda sem nenhum no Blob (store novo). O build renderiza as páginas em vários
+ * Primeiro retrato, quando o build roda sem nenhum no S3. O build renderiza as páginas em vários
  * processos ao mesmo tempo: só um deles (o que cria a trava em /tmp, compartilhado pelos processos do mesmo build)
- * baixa o catálogo da Viniun; os outros esperam o retrato aparecer no Blob.
+ * baixa o catálogo da Viniun; os outros esperam o retrato aparecer no S3.
  */
 export async function primeiroRetratoNoBuild(): Promise<void> {
   const { mkdir, open, readFile, writeFile } = await import('node:fs/promises')
