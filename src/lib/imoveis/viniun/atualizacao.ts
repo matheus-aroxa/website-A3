@@ -15,7 +15,7 @@ export interface ResultadoAtualizacao {
   segundos: number
 }
 
-async function atualizar(): Promise<ResultadoAtualizacao> {
+async function atualizar(revalidar: boolean): Promise<ResultadoAtualizacao> {
   const inicio = Date.now()
   const anterior = await lerInstantaneo()
   const { fichas, baixadas } = await lerFichas(anterior?.fichas)
@@ -24,7 +24,8 @@ async function atualizar(): Promise<ResultadoAtualizacao> {
     throw new Error('[viniun] a Viniun devolveu 0 imóveis; o retrato anterior foi mantido')
   }
   const bytes = await salvarInstantaneo({ geradoEm: new Date().toISOString(), fichas })
-  revalidateTag(TAG_IMOVEIS, 'max')
+  // Na renderização (primeiro retrato, montado por carga.ts) não se pode invalidar o cache, e nem é preciso.
+  if (revalidar) revalidateTag(TAG_IMOVEIS, 'max')
   const resultado = { imoveis: fichas.length, baixadas, bytes, segundos: Math.round((Date.now() - inicio) / 1000) }
   console.log('[viniun] catálogo atualizado', resultado)
   return resultado
@@ -35,17 +36,17 @@ async function atualizar(): Promise<ResultadoAtualizacao> {
 const estado = ((globalThis as { __atualizacaoViniun?: { atual: Promise<ResultadoAtualizacao> | null; deNovo: boolean } })
   .__atualizacaoViniun ??= { atual: null, deNovo: false })
 
-export function atualizarCatalogo(): Promise<ResultadoAtualizacao> {
+export function atualizarCatalogo({ revalidar = true } = {}): Promise<ResultadoAtualizacao> {
   if (estado.atual) {
     estado.deNovo = true
     return estado.atual
   }
   const rodar = async (): Promise<ResultadoAtualizacao> => {
     try {
-      let resultado = await atualizar()
+      let resultado = await atualizar(revalidar)
       while (estado.deNovo) {
         estado.deNovo = false
-        resultado = await atualizar()
+        resultado = await atualizar(true)
       }
       return resultado
     } finally {

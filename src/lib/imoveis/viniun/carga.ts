@@ -18,7 +18,7 @@ async function montarCatalogo(): Promise<Imovel[]> {
   if (!instantaneo) {
     // Só antes da primeira atualização (store novo, ou ambiente local): monta o retrato uma vez e segue.
     console.warn('[viniun] sem retrato do catálogo no Blob: atualizando agora')
-    await atualizarCatalogo()
+    await atualizarCatalogo({ revalidar: false })
     instantaneo = await lerInstantaneo()
     if (!instantaneo) throw new Error('[viniun] o retrato do catálogo não foi gravado')
   }
