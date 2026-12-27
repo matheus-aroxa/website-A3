@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { MetaPixelHead, MetaPixelNoscript } from '@/components/seo/MetaPixel'
 import { site } from '@/lib/site'
 import NaoEncontrada from './(site)/not-found'
 import { archivo } from './fonte'
@@ -17,8 +18,12 @@ export const metadata: Metadata = {
 export default function NaoEncontradaGlobal() {
   return (
     <html lang="pt-BR" className={archivo.variable}>
+      <head>
+        <MetaPixelHead />
+      </head>
       <body>
         <NaoEncontrada />
+        <MetaPixelNoscript />
       </body>
     </html>
   )

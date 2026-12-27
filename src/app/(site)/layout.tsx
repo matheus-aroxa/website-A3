@@ -4,6 +4,7 @@ import { preconnect } from 'react-dom'
 import { Rastreador } from '@/components/coleta/Rastreador'
 import { TopoAoMudarDePagina } from '@/components/layout/TopoAoMudarDePagina'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { MetaPixelHead, MetaPixelNoscript } from '@/components/seo/MetaPixel'
 import { coletaAtiva } from '@/lib/coleta/ativa'
 import { fonteDosImoveis } from '@/lib/imoveis/fonte'
 import { HOST_VINIUN_FOTOS } from '@/lib/imoveis/hosts-fotos'
@@ -55,6 +56,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   if (fonteDosImoveis() === 'viniun') preconnect(`https://${HOST_VINIUN_FOTOS}`)
   return (
     <html lang="pt-BR" className={archivo.variable} data-scroll-behavior="smooth">
+      <head>
+        <MetaPixelHead />
+      </head>
       <body>
         <a href="#conteudo" className="pular-conteudo">
           Pular para o conteúdo
@@ -67,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Suspense>
         {children}
         <JsonLd dados={schemaImobiliaria()} />
+        <MetaPixelNoscript />
       </body>
     </html>
   )
